@@ -1,0 +1,2798 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S3 CES Module 3.1 — Interactive Revision Website</title>
+  <style>
+/* =========================================================
+   S3 CES Module 3.1 Interactive Revision Website (Stage 2)
+   Modern Social Exploration Theme
+   Deep Teal #244D5C | Secondary Teal #507B7E | Warm Gold #E7BD70
+   Background #F5F4ED | Cards #FFFFFF
+   ========================================================= */
+
+:root {
+  --primary: #244D5C;
+  --primary-dark: #1B3B47;
+  --secondary: #507B7E;
+  --secondary-soft: #EBF2F2;
+  --gold: #E7BD70;
+  --gold-soft: #FDF6E7;
+  --gold-dark: #9C711D;
+  --bg: #F5F4ED;
+  --surface: #FFFFFF;
+  --text: #1F2D33;
+  --text-muted: #54656C;
+  --border: #D9E1DF;
+
+  /* Unified Feedback Colours */
+  --green-bg: #E7F5EC;
+  --green-border: #2A7B4F;
+  --green-text: #184E31;
+
+  --amber-bg: #FEF6E4;
+  --amber-border: #D98A1C;
+  --amber-text: #854D0E;
+
+  --red-bg: #FDECEC;
+  --red-border: #C93B3B;
+  --red-text: #8E1F1F;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 2px 10px rgba(36, 77, 92, 0.06);
+  --shadow-md: 0 8px 24px rgba(36, 77, 92, 0.11);
+
+  --sidebar-w: 280px;
+  --header-h: 66px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang HK", "Microsoft JhengHei", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.zh {
+  font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "PMingLiU", sans-serif;
+}
+
+.kw {
+  color: var(--primary);
+  background: var(--gold-soft);
+  border-bottom: 2px solid var(--gold);
+  padding: 0 4px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* ---------- Top Header ---------- */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  background: var(--primary);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  z-index: 1000;
+  box-shadow: 0 3px 12px rgba(27, 59, 71, 0.22);
+}
+
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.12);
+  color: #FFFFFF;
+  font-size: 1.35rem;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.menu-btn:hover { background: rgba(255,255,255,0.22); }
+
+.brand { display: flex; flex-direction: column; }
+.brand-title { font-size: 1.06rem; font-weight: 800; letter-spacing: 0.01em; line-height: 1.2; }
+.brand-sub { font-size: 0.78rem; color: #D7E5E7; }
+
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+
+.mini-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--gold);
+  color: var(--primary-dark);
+  border: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 38px;
+}
+.mini-pill:hover { filter: brightness(1.05); }
+
+/* ---------- Layout ---------- */
+.layout { display: flex; min-height: 100vh; padding-top: var(--header-h); }
+
+.sidebar {
+  position: fixed;
+  top: var(--header-h); left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1.5px solid var(--border);
+  overflow-y: auto;
+  padding: 16px 12px 36px;
+  z-index: 900;
+  transition: transform 0.25s ease;
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  background: rgba(18, 36, 43, 0.42);
+  z-index: 850;
+}
+
+.nav-group {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--secondary);
+  padding: 14px 12px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  margin-bottom: 4px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+.nav-item:hover { background: var(--secondary-soft); color: var(--primary); }
+.nav-item.active { background: var(--primary); color: #FFFFFF; }
+
+.nav-badge {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--secondary-soft);
+  color: var(--primary);
+  font-weight: 800;
+}
+.nav-item.active .nav-badge { background: rgba(231, 189, 112, 0.28); color: var(--gold); }
+.nav-badge.alert { background: var(--red-border); color: #FFFFFF; }
+
+/* ---------- Main Content ---------- */
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-w);
+  padding: 28px 34px 64px;
+  max-width: 1120px;
+  width: 100%;
+}
+
+.page-section { display: none; animation: fadeIn 0.22s ease; }
+.page-section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border);
+}
+
+.unit-tag {
+  display: inline-block;
+  background: var(--secondary-soft);
+  color: var(--primary);
+  border: 1px solid #C6D8DA;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.page-header h1 {
+  font-size: 1.75rem;
+  color: var(--primary);
+  line-height: 1.28;
+  margin-bottom: 6px;
+}
+.page-header p { color: var(--text-muted); font-size: 1rem; }
+
+/* ---------- Cards & Grids ---------- */
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-teal {
+  background: var(--secondary-soft);
+  border-color: #C3D7D9;
+}
+
+.card-gold {
+  background: var(--gold-soft);
+  border-color: #E7CE99;
+}
+
+.card h2 {
+  font-size: 1.28rem;
+  color: var(--primary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card h3 {
+  font-size: 1.08rem;
+  color: var(--secondary);
+  margin: 12px 0 6px;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.btn-primary { background: var(--primary); color: #FFFFFF; }
+.btn-primary:hover { background: var(--primary-dark); }
+
+.btn-secondary { background: var(--secondary-soft); color: var(--primary); border-color: #C3D7D9; }
+.btn-secondary:hover { background: #DCE9EA; }
+
+.btn-gold { background: var(--gold); color: var(--primary-dark); }
+.btn-gold:hover { filter: brightness(0.95); }
+
+.btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+.btn-sm { padding: 6px 13px; font-size: 0.86rem; min-height: 36px; }
+
+.btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+/* ---------- Tabs & Level Badges ---------- */
+.tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; align-items: center; }
+
+.tab-btn {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+.tab-btn:hover { background: var(--secondary-soft); }
+.tab-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+.level-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.level-1 { background: #E3F2FD; color: #1565C0; }
+.level-2 { background: #FFF3E0; color: #B45309; }
+.level-3 { background: #FCE4EC; color: #9D174D; }
+
+/* ---------- Tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+}
+
+table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 0.95rem; }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--primary); color: #FFFFFF; font-weight: 700; }
+tr:nth-child(even) td { background: #FAFBF9; }
+tr:last-child td { border-bottom: none; }
+
+/* ---------- Diagrams ---------- */
+.diagram-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin: 16px 0;
+  text-align: center;
+}
+.diagram-box svg { max-width: 100%; height: auto; }
+.diagram-caption { font-size: 0.86rem; color: var(--text-muted); margin-top: 8px; }
+
+/* ---------- Vocabulary ---------- */
+.search-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  font-size: 1rem;
+  margin-bottom: 16px;
+  background: var(--surface);
+}
+.search-input:focus { outline: none; border-color: var(--primary); }
+
+.vocab-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vocab-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.vocab-en { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+.vocab-zh { font-size: 0.96rem; font-weight: 700; color: var(--gold-dark); }
+
+.speak-btn {
+  background: var(--secondary-soft);
+  border: 1px solid #C3D7D9;
+  color: var(--primary);
+  border-radius: 50%;
+  width: 38px; height: 38px;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1.05rem; flex-shrink: 0;
+}
+.speak-btn:hover { background: var(--primary); color: #FFFFFF; }
+
+/* ---------- Flashcards ---------- */
+.flashcard-stage { perspective: 1200px; max-width: 700px; margin: 0 auto 20px; }
+
+.flashcard {
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.48s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+
+.fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius-lg);
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  border: 2px solid var(--border);
+}
+.fc-front { background: var(--surface); }
+.fc-back { background: var(--secondary-soft); border-color: var(--primary); transform: rotateY(180deg); }
+.fc-hint-bar { position: absolute; bottom: 14px; font-size: 0.82rem; color: var(--text-muted); }
+
+.fc-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 700px; margin: 0 auto; }
+
+/* ---------- Questions ---------- */
+.q-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.q-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.q-stem { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+
+.q-context {
+  background: var(--bg);
+  border-left: 4px solid var(--secondary);
+  padding: 12px 16px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-bottom: 14px;
+  font-size: 0.96rem;
+}
+
+.mc-options { display: flex; flex-direction: column; gap: 9px; }
+
+.mc-opt {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 15px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: #FAFBF9;
+  cursor: pointer; text-align: left; font-size: 0.98rem;
+  transition: all 0.14s;
+}
+.mc-opt:hover { border-color: var(--primary); background: var(--secondary-soft); }
+.mc-opt.selected { border-color: var(--primary); background: #DDEAEB; font-weight: 700; }
+.mc-opt.correct { border-color: var(--green-border); background: var(--green-bg); color: var(--green-text); font-weight: 700; }
+.mc-opt.wrong { border-color: var(--red-border); background: var(--red-bg); color: var(--red-text); }
+
+.blank-input {
+  display: inline-block;
+  min-width: 160px;
+  padding: 6px 10px;
+  margin: 4px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  background: #FAFBF9;
+}
+.blank-input:focus { outline: none; border-color: var(--primary); background: #FFFFFF; }
+.blank-input.correct { border-color: var(--green-border); background: var(--green-bg); color: var(--green-text); }
+.blank-input.wrong { border-color: var(--red-border); background: var(--red-bg); color: var(--red-text); }
+
+.answer-textarea {
+  width: 100%;
+  min-height: 115px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.55;
+  resize: vertical;
+  background: #FAFBF9;
+}
+.answer-textarea:focus { outline: none; border-color: var(--primary); background: #FFFFFF; }
+
+select.match-select {
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: #FAFBF9;
+  min-width: 190px;
+}
+
+.hint-box {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--gold-soft);
+  border: 1px solid #E7CE99;
+  font-size: 0.9rem;
+  color: var(--gold-dark);
+  display: none;
+}
+.hint-box.show { display: block; }
+
+/* ---------- Feedback Boxes ---------- */
+.feedback {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border-left: 5px solid transparent;
+  font-size: 0.95rem;
+  display: none;
+}
+.feedback.show { display: block; }
+.feedback.green { background: var(--green-bg); border-left-color: var(--green-border); color: var(--green-text); }
+.feedback.amber { background: var(--amber-bg); border-left-color: var(--amber-border); color: var(--amber-text); }
+.feedback.red { background: var(--red-bg); border-left-color: var(--red-border); color: var(--red-text); }
+
+.model-box {
+  margin-top: 10px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+  color: var(--text);
+  border: 1px solid rgba(36, 77, 92, 0.14);
+}
+
+.exam-tip {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: var(--gold-soft);
+  border-radius: 8px;
+  color: var(--primary-dark);
+  font-size: 0.9rem;
+}
+
+.self-check-box {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #FFFFFF;
+  border: 1.5px dashed var(--secondary);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+/* ---------- Sequencing Controls ---------- */
+.seq-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  margin-bottom: 8px;
+  background: #FAFBF9;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+.seq-item.correct { border-color: var(--green-border); background: var(--green-bg); color: var(--green-text); }
+.seq-item.wrong { border-color: var(--red-border); background: var(--red-bg); color: var(--red-text); }
+
+/* ---------- Stat Cards ---------- */
+.stat-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.stat-value { font-size: 1.9rem; font-weight: 900; color: var(--primary); line-height: 1.2; }
+.stat-label { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
+
+/* ---------- Answer Progression Badges ---------- */
+.tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+.tier-card { border-radius: var(--radius-sm); padding: 14px 16px; border: 1.5px solid var(--border); background: #FFFFFF; }
+.tier-basic { border-top: 5px solid #D98A1C; }
+.tier-good { border-top: 5px solid #507B7E; }
+.tier-excellent { border-top: 5px solid #2A7B4F; }
+
+/* ---------- Bottom Footer Navigation ---------- */
+.page-footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1.5px solid var(--border);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.open { display: block; }
+  .main-content { margin-left: 0; padding: 20px 16px 52px; }
+  .grid-3, .grid-4, .tier-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .grid-2, .grid-3, .grid-4, .tier-grid { grid-template-columns: 1fr; }
+  .page-header h1 { font-size: 1.45rem; }
+  .brand-sub { display: none; }
+  .card { padding: 16px; }
+}
+
+
+/* ---------- QA Stage 3: Keyboard Focus & Jump Highlight ---------- */
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .flashcard:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@keyframes pulseHighlight {
+  0% { box-shadow: 0 0 0 0 rgba(231, 189, 112, 0.85); border-color: var(--gold); }
+  70% { box-shadow: 0 0 0 10px rgba(231, 189, 112, 0); border-color: var(--primary); }
+  100% { box-shadow: var(--shadow-sm); }
+}
+
+.jump-highlight {
+  animation: pulseHighlight 1.4s ease;
+}
+
+</style>
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuToggle" aria-label="Toggle navigation menu">☰</button>
+      <div class="brand">
+        <span class="brand-title">S3 CES · Module 3.1 Revision Hub</span>
+        <span class="brand-sub">Intimate Relationships with Affection and Propriety (合情合理的親密關係)</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="mini-pill" onclick="navigateTo('progress')" title="Open Score Dashboard">
+        📊 <span id="topProgressText">0% Done</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="layout">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar" aria-label="Course Navigation">
+      <div class="nav-group">Start &amp; Overview</div>
+      <button class="nav-item active" data-page="home">🏠 Home &amp; Roadmap <span class="nav-badge">Start</span></button>
+      <button class="nav-item" data-page="maps">🗺️ Knowledge &amp; Causal Maps <span class="nav-badge">3 Maps</span></button>
+
+      <div class="nav-group">Study Notes &amp; Memory</div>
+      <button class="nav-item" data-page="notes-u1">📘 Unit 1: Love in Adolescents <span class="nav-badge">1.1–1.3</span></button>
+      <button class="nav-item" data-page="notes-u2">📗 Unit 2: Intimate Limits <span class="nav-badge">2.1–2.4</span></button>
+      <button class="nav-item" data-page="vocab">🔤 Key Vocabulary <span class="nav-badge">en-GB</span></button>
+      <button class="nav-item" data-page="flashcards">🃏 Flashcards <span class="nav-badge" id="navFcBadge">0/24</span></button>
+
+      <div class="nav-group">Interactive Exercises</div>
+      <button class="nav-item" data-page="mc">✅ Multiple Choice <span class="nav-badge" id="navMcBadge">0/16</span></button>
+      <button class="nav-item" data-page="tfcor">🔍 True/False &amp; Correction <span class="nav-badge" id="navTfBadge">0/10</span></button>
+      <button class="nav-item" data-page="fill">✏️ Fill in the Blanks <span class="nav-badge" id="navFillBadge">0/10</span></button>
+      <button class="nav-item" data-page="matchseq">🔀 Matching, Classify &amp; Order <span class="nav-badge" id="navMatchBadge">0/10</span></button>
+      <button class="nav-item" data-page="drq">📝 Data, Short &amp; Long Qs <span class="nav-badge" id="navDrqBadge">0/6</span></button>
+
+      <div class="nav-group">Exam Skills &amp; Tracking</div>
+      <button class="nav-item" data-page="skills">🎯 Exam Skills &amp; Model Tiers <span class="nav-badge">Guide</span></button>
+      <button class="nav-item" data-page="mistakes">🔁 Mistake Notebook <span class="nav-badge alert" id="navMistakeBadge">0</span></button>
+      <button class="nav-item" data-page="progress">📊 Score Dashboard <span class="nav-badge">Stats</span></button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+
+      <!-- 1. HOME & REVISION ROADMAP -->
+      <section class="page-section active" id="page-home">
+        <div class="page-header">
+          <span class="unit-tag">Hong Kong S3 CES · Module 3.1 (Units 1 &amp; 2 · Complete Module)</span>
+          <h1>Intimate Relationships with Affection and Propriety</h1>
+          <p>An interactive British English revision hub with concise Traditional Chinese support (繁體中文重點解說) for Secondary 3 students.</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="stat-card">
+            <div class="stat-value" id="homeCompletion">0%</div>
+            <div class="stat-label">Overall Completion Rate (總完成率)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="homeAccuracy">—</div>
+            <div class="stat-label">Graded Score Rate (已批改得分率)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="homeFcMastered">0 / 24</div>
+            <div class="stat-label">Flashcards Mastered (已掌握閃卡)</div>
+          </div>
+        </div>
+
+        <div class="card card-teal">
+          <h2>🎯 Learning Objectives (學習目標)</h2>
+          <div class="grid-2">
+            <div>
+              <h3>Unit 1: Proper Understanding of Love</h3>
+              <ul style="padding-left:20px;">
+                <li>Identify similarities and differences between <strong>friendship</strong> and <strong>love</strong>.</li>
+                <li>Explain the elements and goals of love, proper attitudes, and essential life skills.</li>
+                <li>Analyse factors leading to a breakup and apply the <strong>Time, Place, Person, Thing</strong> skills.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Unit 2: Adolescents &amp; Intimate Relationships</h3>
+              <ul style="padding-left:20px;">
+                <li>Understand <strong>sex</strong> from four perspectives and the relationship between love and sex.</li>
+                <li>Apply the four principles of setting <strong>limits of intimacy</strong> and know HK sexual offence laws.</li>
+                <li>Cope with sexual impulses and recognise the consequences of <strong>dating violence</strong> &amp; <strong>emotional blackmail</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-gold">
+          <h2>🧭 4-Step Revision Roadmap (溫習路線圖)</h2>
+          <div class="grid-4">
+            <div class="card" style="margin-bottom:0;padding:15px;">
+              <h3>1. Big Picture</h3>
+              <p style="font-size:0.92rem;">Explore the <strong>Knowledge &amp; Causal Maps</strong> to see how concepts link.</p>
+              <button class="btn btn-sm btn-secondary" style="margin-top:8px;" onclick="navigateTo('maps')">Open Maps →</button>
+            </div>
+            <div class="card" style="margin-bottom:0;padding:15px;">
+              <h3>2. Study &amp; Lock In</h3>
+              <p style="font-size:0.92rem;">Read <strong>Unit 1 &amp; 2 Notes</strong>, listen to <strong>Vocabulary</strong>, and master <strong>Flashcards</strong>.</p>
+              <button class="btn btn-sm btn-secondary" style="margin-top:8px;" onclick="navigateTo('notes-u1')">Study Notes →</button>
+            </div>
+            <div class="card" style="margin-bottom:0;padding:15px;">
+              <h3>3. Level Up</h3>
+              <p style="font-size:0.92rem;">Practise <strong>Level 1 → Level 3</strong> exercises from MC to Data-based Questions.</p>
+              <button class="btn btn-sm btn-secondary" style="margin-top:8px;" onclick="navigateTo('mc')">Start Quiz →</button>
+            </div>
+            <div class="card" style="margin-bottom:0;padding:15px;">
+              <h3>4. Exam Ready</h3>
+              <p style="font-size:0.92rem;">Study <strong>Basic → Excellent</strong> model answers and clear your <strong>Mistake Notebook</strong>.</p>
+              <button class="btn btn-sm btn-primary" style="margin-top:8px;" onclick="navigateTo('skills')">Exam Skills →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. KNOWLEDGE & CAUSE-AND-EFFECT MAPS -->
+      <section class="page-section" id="page-maps">
+        <div class="page-header">
+          <span class="unit-tag">Visual Thinking · Concept Map &amp; Cause-and-Effect Diagrams</span>
+          <h1>Knowledge Map &amp; Cause-and-Effect Diagrams</h1>
+          <p>Visualise the whole module, breakup causes (Causal Fishbone Diagram), and consequences of improper intimate handling.</p>
+        </div>
+
+        <div class="card">
+          <h2>1. Module 3.1 Knowledge Map (全單元知識地圖)</h2>
+          <div class="diagram-box">
+            <svg viewBox="0 0 820 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Module 3.1 Knowledge Map">
+              <rect width="820" height="490" fill="#FAFBF9" rx="14"/>
+              <g stroke="#507B7E" stroke-width="2.5" fill="none">
+                <line x1="210" y1="148" x2="345" y2="148" stroke-dasharray="6,4"/>
+                <line x1="410" y1="122" x2="165" y2="78"/>
+                <line x1="410" y1="122" x2="410" y2="82"/>
+                <line x1="410" y1="122" x2="655" y2="78"/>
+                <line x1="410" y1="174" x2="410" y2="230"/>
+                <line x1="410" y1="290" x2="220" y2="340"/>
+                <line x1="410" y1="290" x2="600" y2="340"/>
+                <line x1="220" y1="392" x2="220" y2="424"/>
+                <line x1="600" y1="392" x2="495" y2="424"/>
+                <line x1="600" y1="392" x2="705" y2="424"/>
+              </g>
+              <!-- Unit 1 top boxes -->
+              <rect x="45" y="22" width="240" height="58" rx="12" fill="#EBF2F2" stroke="#244D5C" stroke-width="2"/>
+              <text x="165" y="45" text-anchor="middle" font-size="13" font-weight="bold" fill="#244D5C">Elements of Love (1.1)</text>
+              <text x="165" y="65" text-anchor="middle" font-size="11.5" fill="#9C711D" font-weight="bold">Intimacy · Passion · Commitment</text>
+
+              <rect x="300" y="22" width="220" height="58" rx="12" fill="#EBF2F2" stroke="#244D5C" stroke-width="2"/>
+              <text x="410" y="45" text-anchor="middle" font-size="13" font-weight="bold" fill="#244D5C">Positive Love (1.2)</text>
+              <text x="410" y="65" text-anchor="middle" font-size="11.5" fill="#1F2D33">3 Goals · Respect · 4 Life Skills</text>
+
+              <rect x="535" y="22" width="240" height="58" rx="12" fill="#EBF2F2" stroke="#244D5C" stroke-width="2"/>
+              <text x="655" y="45" text-anchor="middle" font-size="13" font-weight="bold" fill="#244D5C">Handling Breakups (1.3)</text>
+              <text x="655" y="65" text-anchor="middle" font-size="11.5" fill="#9C711D" font-weight="bold">5 Stages of Grief · 4 Skills</text>
+
+              <!-- Middle -->
+              <rect x="60" y="122" width="150" height="52" rx="26" fill="#FFFFFF" stroke="#507B7E" stroke-width="2"/>
+              <text x="135" y="153" text-anchor="middle" font-size="14" font-weight="bold" fill="#244D5C">Friendship (友誼)</text>
+              <text x="278" y="140" text-anchor="middle" font-size="11" fill="#507B7E" font-weight="bold">Differentiate</text>
+
+              <rect x="345" y="122" width="130" height="52" rx="26" fill="#244D5C"/>
+              <text x="410" y="153" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFFFF">Love (愛情)</text>
+
+              <!-- Core Hub -->
+              <rect x="285" y="230" width="250" height="60" rx="30" fill="#E7BD70" stroke="#244D5C" stroke-width="2"/>
+              <text x="410" y="257" text-anchor="middle" font-size="15" font-weight="bold" fill="#1B3B47">Intimate Relationship</text>
+              <text x="410" y="276" text-anchor="middle" font-size="12" fill="#244D5C" font-weight="bold">親密關係 (Love &amp; Sex)</text>
+
+              <!-- Unit 2 -->
+              <rect x="100" y="340" width="240" height="52" rx="12" fill="#EBF2F2" stroke="#244D5C" stroke-width="2"/>
+              <text x="220" y="363" text-anchor="middle" font-size="13" font-weight="bold" fill="#244D5C">Setting Limits (2.2)</text>
+              <text x="220" y="381" text-anchor="middle" font-size="11" fill="#1F2D33">4 Distances · 4 Principles · HK Law</text>
+
+              <rect x="100" y="424" width="240" height="50" rx="12" fill="#FFFFFF" stroke="#507B7E" stroke-width="2"/>
+              <text x="220" y="446" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#244D5C">Cope with Impulses (2.3)</text>
+              <text x="220" y="464" text-anchor="middle" font-size="11" fill="#54656C">No Porn · Set Limits · Healthy Lifestyle</text>
+
+              <rect x="480" y="340" width="240" height="52" rx="12" fill="#FDECEC" stroke="#C93B3B" stroke-width="2"/>
+              <text x="600" y="363" text-anchor="middle" font-size="13" font-weight="bold" fill="#8E1F1F">Improper Handling (2.4)</text>
+              <text x="600" y="381" text-anchor="middle" font-size="11" fill="#8E1F1F">Deviant Behaviours &amp; Risks</text>
+
+              <rect x="385" y="424" width="205" height="50" rx="10" fill="#FFFFFF" stroke="#C93B3B" stroke-width="1.8"/>
+              <text x="487" y="445" text-anchor="middle" font-size="12" font-weight="bold" fill="#8E1F1F">4 Deviant Behaviours</text>
+              <text x="487" y="463" text-anchor="middle" font-size="10.5" fill="#1F2D33">Violence · Blackmail · Pre-marital · Casual</text>
+
+              <rect x="600" y="424" width="205" height="50" rx="10" fill="#FFFFFF" stroke="#C93B3B" stroke-width="1.8"/>
+              <text x="702" y="445" text-anchor="middle" font-size="12" font-weight="bold" fill="#8E1F1F">4 Consequences</text>
+              <text x="702" y="463" text-anchor="middle" font-size="10.5" fill="#1F2D33">Health · Legal · Pregnancy · STDs</text>
+            </svg>
+            <div class="diagram-caption">Module 3.1 Concept Overview — Units 1 & 2.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Causal Fishbone Diagram: Reasons for Ending a Love Relationship (因果魚骨圖)</h2>
+          <div class="diagram-box">
+            <svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Causal Fishbone Diagram">
+              <rect width="800" height="280" fill="#FAFBF9" rx="14"/>
+              <!-- Main spine -->
+              <line x1="65" y1="140" x2="620" y2="140" stroke="#244D5C" stroke-width="6"/>
+              <!-- Tail -->
+              <polygon points="65,140 25,105 25,175" fill="#507B7E"/>
+              <!-- Head (Result) -->
+              <path d="M620,78 C710,78 775,108 775,140 C775,172 710,202 620,202 Z" fill="#244D5C"/>
+              <circle cx="728" cy="122" r="7" fill="#E7BD70"/>
+              <text x="688" y="145" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#FFFFFF">Ending a Love</text>
+              <text x="688" y="164" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#E7BD70">Relationship</text>
+
+              <!-- Top bone: Personal -->
+              <line x1="390" y1="140" x2="310" y2="38" stroke="#507B7E" stroke-width="4"/>
+              <rect x="235" y="14" width="150" height="28" rx="8" fill="#E7BD70"/>
+              <text x="310" y="33" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1B3B47">Personal Factors</text>
+              <line x1="342" y1="78" x2="545" y2="78" stroke="#507B7E" stroke-width="2"/>
+              <text x="445" y="72" text-anchor="middle" font-size="11.5" fill="#1F2D33">Passion fades / Incompatible personalities</text>
+              <line x1="366" y1="108" x2="565" y2="108" stroke="#507B7E" stroke-width="2"/>
+              <text x="466" y="102" text-anchor="middle" font-size="11.5" fill="#1F2D33">Focus on studies/career · No stable income</text>
+
+              <!-- Bottom-right bone: Family -->
+              <line x1="485" y1="140" x2="415" y2="238" stroke="#507B7E" stroke-width="4"/>
+              <rect x="345" y="238" width="140" height="28" rx="8" fill="#EBF2F2" stroke="#244D5C"/>
+              <text x="415" y="257" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#244D5C">Family Factors</text>
+              <line x1="452" y1="186" x2="605" y2="186" stroke="#507B7E" stroke-width="2"/>
+              <text x="530" y="180" text-anchor="middle" font-size="11" fill="#1F2D33">Parents worry about studies /</text>
+              <text x="530" y="198" text-anchor="middle" font-size="11" fill="#1F2D33">premature intimacy &amp; intervene</text>
+
+              <!-- Bottom-left bone: Social -->
+              <line x1="255" y1="140" x2="185" y2="238" stroke="#507B7E" stroke-width="4"/>
+              <rect x="115" y="238" width="140" height="28" rx="8" fill="#EBF2F2" stroke="#244D5C"/>
+              <text x="185" y="257" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#244D5C">Social Factors</text>
+              <line x1="220" y1="188" x2="365" y2="188" stroke="#507B7E" stroke-width="2"/>
+              <text x="292" y="182" text-anchor="middle" font-size="11" fill="#1F2D33">Deviates from public expectations;</text>
+              <text x="292" y="200" text-anchor="middle" font-size="11" fill="#1F2D33">faces criticism or obstacles</text>
+            </svg>
+            <div class="diagram-caption">How to read: Fish head = Result; Big bones = Main causes; Small bones = Specific examples.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>3. Cause-and-Effect Chain: Improper Intimate Relationships (因果鏈)</h2>
+          <div class="diagram-box">
+            <svg viewBox="0 0 780 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deviant Behaviours to Consequences">
+              <rect x="12" y="15" width="320" height="155" rx="14" fill="#FDECEC" stroke="#C93B3B" stroke-width="2"/>
+              <text x="172" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#8E1F1F">4 Deviant Behaviours (偏差行為)</text>
+              <text x="30" y="68" font-size="12.5" fill="#1F2D33">• Dating violence (physical &amp; psychological)</text>
+              <text x="30" y="94" font-size="12.5" fill="#1F2D33">• Emotional blackmail (4 types)</text>
+              <text x="30" y="120" font-size="12.5" fill="#1F2D33">• Pre-marital sex (婚前性行為)</text>
+              <text x="30" y="146" font-size="12.5" fill="#1F2D33">• Reckless intimate relationships / casual sex</text>
+
+              <line x1="342" y1="92" x2="426" y2="92" stroke="#244D5C" stroke-width="5"/>
+              <polygon points="426,80 448,92 426,104" fill="#244D5C"/>
+              <text x="388" y="76" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#244D5C">May lead to</text>
+
+              <rect x="456" y="15" width="312" height="155" rx="14" fill="#EBF2F2" stroke="#244D5C" stroke-width="2"/>
+              <text x="612" y="40" text-anchor="middle" font-size="14" font-weight="bold" fill="#244D5C">4 Serious Consequences (嚴重後果)</text>
+              <text x="474" y="68" font-size="12.5" fill="#1F2D33">1. Damage to physical &amp; mental health</text>
+              <text x="474" y="94" font-size="12.5" fill="#1F2D33">2. Bearing legal responsibility (criminal record)</text>
+              <text x="474" y="120" font-size="12.5" fill="#1F2D33">3. Unwed pregnancy (disrupts life plans)</text>
+              <text x="474" y="146" font-size="12.5" fill="#1F2D33">4. Contracting STDs (infertility / death)</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. UNIT 1 STUDY NOTES -->
+      <section class="page-section" id="page-notes-u1">
+        <div class="page-header">
+          <span class="unit-tag">Unit 1 · Sections 1.1–1.3</span>
+          <h1>Unit 1: Proper Understanding of Love in Adolescents</h1>
+          <p>Study key concepts, theories, data charts, and real-life scenarios. Highlighted words in <span class="kw">gold</span> are core exam keywords.</p>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchSubTab('u1','u1-1',this)">1.1 Friendship vs. Love</button>
+          <button class="tab-btn" onclick="switchSubTab('u1','u1-2',this)">1.2 Positive Love &amp; Skills</button>
+          <button class="tab-btn" onclick="switchSubTab('u1','u1-3',this)">1.3 Breakup Factors &amp; Skills</button>
+        </div>
+
+        <!-- 1.1 -->
+        <div class="subtab-panel" data-group="u1" id="u1-1">
+          <div class="card">
+            <h2>1.1A Friendship &amp; 1.1B Triangular Theory of Love (愛情三角理論)</h2>
+            <p><strong>Friendship (友誼)</strong> is based on <span class="kw">two-way interaction</span> and <span class="kw">mutual understanding</span>. Degree of intimacy increases across four levels: <strong>Hi-bye friend → Ordinary friend → Good friend → Soulmate (知己)</strong>.</p>
+            <p style="margin-top:8px;">According to psychologist <strong>Robert Sternberg</strong>, love fulfils <span class="kw">physical, psychological, and social needs</span> (not financial needs) and has 3 elements:</p>
+            <div class="diagram-box">
+              <svg viewBox="0 0 740 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangular Theory of Love">
+                <polygon points="370,46 175,260 565,260" fill="#EBF2F2" stroke="#244D5C" stroke-width="3"/>
+                <circle cx="370" cy="46" r="36" fill="#244D5C"/>
+                <text x="370" y="43" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">Intimacy</text>
+                <text x="370" y="59" text-anchor="middle" font-size="10.5" fill="#E7BD70">親密 (心理聯繫)</text>
+
+                <circle cx="175" cy="260" r="36" fill="#C93B3B"/>
+                <text x="175" y="257" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">Passion</text>
+                <text x="175" y="273" text-anchor="middle" font-size="10.5" fill="#FDECEC">激情 (身體吸引)</text>
+
+                <circle cx="565" cy="260" r="36" fill="#507B7E"/>
+                <text x="565" y="257" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Commitment</text>
+                <text x="565" y="273" text-anchor="middle" font-size="10.5" fill="#EBF2F2">承諾 (維繫決心)</text>
+
+                <text x="370" y="175" text-anchor="middle" font-size="16" font-weight="bold" fill="#244D5C">Consummate Love (完整的愛)</text>
+                <text x="370" y="196" text-anchor="middle" font-size="12" fill="#9C711D" font-weight="bold">Intimacy + Passion + Commitment</text>
+
+                <rect x="115" y="120" width="150" height="38" rx="8" fill="#FFFFFF" stroke="#C93B3B"/>
+                <text x="190" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#C93B3B">Romantic Love (I+P)</text>
+                <text x="190" y="152" text-anchor="middle" font-size="10.5" fill="#54656C">Sweet, no commitment</text>
+
+                <rect x="475" y="120" width="165" height="38" rx="8" fill="#FFFFFF" stroke="#244D5C"/>
+                <text x="557" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#244D5C">Companionate (I+C)</text>
+                <text x="557" y="152" text-anchor="middle" font-size="10.5" fill="#54656C">Exclusive partner (友伴)</text>
+
+                <rect x="295" y="270" width="150" height="36" rx="8" fill="#FFFFFF" stroke="#507B7E"/>
+                <text x="370" y="286" text-anchor="middle" font-size="12" font-weight="bold" fill="#244D5C">Fatuous Love (P+C)</text>
+                <text x="370" y="300" text-anchor="middle" font-size="10.5" fill="#54656C">Lacks understanding (虛幻)</text>
+
+                <text x="422" y="34" font-size="11.5" fill="#54656C">Only Intimacy = <tspan font-weight="bold" fill="#244D5C">Liking (喜歡)</tspan></text>
+                <text x="15" y="232" font-size="11.5" fill="#54656C">Only Passion =</text>
+                <text x="15" y="248" font-size="11.5" font-weight="bold" fill="#C93B3B">Infatuation (迷戀)</text>
+                <text x="615" y="232" font-size="11.5" fill="#54656C">Only Commitment =</text>
+                <text x="615" y="248" font-size="11.5" font-weight="bold" fill="#244D5C">Empty Love (空愛)</text>
+              </svg>
+            </div>
+            <div class="card card-gold" style="margin-bottom:0;">
+              <strong>Exam Key Point:</strong> <span class="kw">Companionate love</span> is the hardest to distinguish from deep friendship. The key distinction between lovers and friends is the determination to maintain an <span class="kw">exclusive relationship</span> (專一關係). Any relationship with only ONE element (Infatuation, Liking, Empty love) is <strong>not true love</strong>.
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>1.1C Similarities &amp; Differences: Friendship vs. Love</h2>
+            <p><strong>Similarities:</strong> Built on <span class="kw">mutual understanding, tolerance, and trust</span>; a <span class="kw">two-way street</span> requiring <span class="kw">consensus</span>; both experience <strong>5 stages</strong>: <strong>Acquaintance → Build-up → Continuation → Decline → Termination</strong>.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Comparison Aspect</th><th>Friendship / Liking (喜歡 · Zick Rubin)</th><th>Love / Loving (愛 · Zick Rubin)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Degree of Intimacy</strong></td><td>A <span class="kw">positive feeling</span> without desiring to do anything for or possess the other person.</td><td>Higher intimacy: <span class="kw">caring, attachment</span>, and a <span class="kw">desire for companionship</span>.</td></tr>
+                  <tr><td><strong>Nature / Exclusivity</strong></td><td>Can have many close friends; lacks passion &amp; exclusive commitment.</td><td>Desire to develop an <span class="kw">exclusive relationship</span> as important life partners.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.2 -->
+        <div class="subtab-panel" data-group="u1" id="u1-2" style="display:none;">
+          <div class="card">
+            <h2>1.2A Three Goals of a Positive Love Relationship</h2>
+            <div class="grid-3">
+              <div class="card card-teal" style="margin-bottom:0;">
+                <h3>1. Satisfy Emotional Needs</h3>
+                <p><strong>Maslow's Hierarchy of Needs:</strong> Fulfils <span class="kw">social</span> and <span class="kw">esteem</span> needs, and encourages <span class="kw">self-actualisation</span> (自我實現).</p>
+              </div>
+              <div class="card card-teal" style="margin-bottom:0;">
+                <h3>2. Find an Ideal Partner</h3>
+                <p>Clarifies <span class="kw">mate selection criteria</span> (擇偶條件: interests, personality, values) to prepare for <span class="kw">marriage</span> and family.</p>
+              </div>
+              <div class="card card-teal" style="margin-bottom:0;">
+                <h3>3. Enrich Self-Concept</h3>
+                <p><strong>Erik Erikson's Theory:</strong> Adolescence = <span class="kw">Identity vs. Identity confusion</span>; Young adulthood = <span class="kw">Intimacy vs. Isolation</span>. Strengthens <span class="kw">self-understanding</span>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>1.2B Proper Attitudes &amp; 1.2C Four Life Skills</h2>
+            <div class="grid-2">
+              <div class="card card-teal" style="margin-bottom:0;">
+                <h3>2 Proper Attitudes</h3>
+                <ul style="padding-left:20px;">
+                  <li><span class="kw">Correct understanding</span>: Focus on <span class="kw">spiritual communication</span>; stay <span class="kw">rational</span>; avoid becoming too intimate too early.</li>
+                  <li><span class="kw">Positive values</span>: Establish an <span class="kw">equal relationship</span> with mutual respect; support, love, and cherish each other.</li>
+                </ul>
+              </div>
+              <div class="card card-gold" style="margin-bottom:0;">
+                <h3>4 Good Life Skills</h3>
+                <ul style="padding-left:20px;">
+                  <li><span class="kw">Time management</span>: Balance personal needs, studies &amp; dating.</li>
+                  <li><span class="kw">Financial management</span>: Spend rationally; never measure love by money/material things.</li>
+                  <li><span class="kw">Emotional management</span>: Stay rational during mood swings.</li>
+                  <li><span class="kw">Communication skills</span>: Express clearly, empathise, stay restrained in breakups.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="card" style="margin-top:14px;margin-bottom:0;background:#FAFBF9;">
+              <h3>📌 Real-Life Case Study: Ken &amp; Yanny (Life Skills Scenario)</h3>
+              <p><strong>Scenario:</strong> Yanny demanded an expensive theme park trip and an anniversary dinner the night before final exams. Ken lacked money and needed to study, causing anger and a breakup.<br>
+              <strong>Lesson:</strong> Lack of <strong>financial management</strong> (measuring love by luxurious gifts), <strong>time management</strong> (ignoring exam priorities), and <strong>emotional/communication skills</strong> damages a relationship.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.3 -->
+        <div class="subtab-panel" data-group="u1" id="u1-3" style="display:none;">
+          <div class="card">
+            <h2>1.3A Authentic HK Survey Data: Reasons for Breakup (FPAHK 2021)</h2>
+            <p>Target: Form 1–6 students in Hong Kong who experienced a breakup (Source: <em>Report on Youth Sexuality Study 2021, FPAHK</em>).</p>
+            <div class="diagram-box">
+              <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reasons for breakup bar chart">
+                <rect width="760" height="270" fill="#FAFBF9" rx="12"/>
+                <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#244D5C">Reasons for Breakup among HK Secondary Students (%)</text>
+                <!-- Legend -->
+                <rect x="570" y="34" width="14" height="14" fill="#244D5C" rx="3"/><text x="590" y="45" font-size="12" fill="#1F2D33">Boys</text>
+                <rect x="645" y="34" width="14" height="14" fill="#E7BD70" rx="3"/><text x="665" y="45" font-size="12" fill="#1F2D33">Girls</text>
+
+                <!-- Rows (scale: 1% = 6.5px, x0=235) -->
+                <g font-size="11.5" fill="#1F2D33">
+                  <text x="225" y="75" text-anchor="end" font-weight="bold">Incompatible personalities</text>
+                  <rect x="235" y="58" width="351" height="13" fill="#244D5C" rx="3"/><text x="592" y="69" font-weight="bold">54%</text>
+                  <rect x="235" y="73" width="390" height="13" fill="#E7BD70" rx="3"/><text x="631" y="84" font-weight="bold">60%</text>
+
+                  <text x="225" y="114" text-anchor="end" font-weight="bold">Loss of feeling</text>
+                  <rect x="235" y="97" width="234" height="13" fill="#244D5C" rx="3"/><text x="475" y="108" font-weight="bold">36%</text>
+                  <rect x="235" y="112" width="305.5" height="13" fill="#E7BD70" rx="3"/><text x="546" y="123" font-weight="bold">47%</text>
+
+                  <text x="225" y="153" text-anchor="end">Lack of mutual understanding</text>
+                  <rect x="235" y="136" width="214.5" height="13" fill="#244D5C" rx="3"/><text x="455" y="147">33%</text>
+                  <rect x="235" y="151" width="208" height="13" fill="#E7BD70" rx="3"/><text x="449" y="162">32%</text>
+
+                  <text x="225" y="192" text-anchor="end">Focus on academic studies</text>
+                  <rect x="235" y="175" width="117" height="13" fill="#244D5C" rx="3"/><text x="358" y="186">18%</text>
+                  <rect x="235" y="190" width="143" height="13" fill="#E7BD70" rx="3"/><text x="384" y="201">22%</text>
+
+                  <text x="225" y="231" text-anchor="end">Being cheated on</text>
+                  <rect x="235" y="214" width="110.5" height="13" fill="#244D5C" rx="3"/><text x="351" y="225">17%</text>
+                  <rect x="235" y="229" width="136.5" height="13" fill="#E7BD70" rx="3"/><text x="377" y="240">21%</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>1.3B Five Stages of Grief &amp; Breakup Skills (Time, Place, Person, Thing)</h2>
+            <p><strong>Kübler-Ross's Five Stages of Grief (悲傷五階段):</strong> <span class="kw">Denial (否認) → Anger (憤怒) → Bargaining (懇求) → Depression (沮喪) → Acceptance (接受)</span>. <em>(May not occur in strict order.)</em></p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>4 Key Points</th><th>Appropriate Handling ✅</th><th>Avoid ❌</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Time (時間)</strong></td><td>Propose when relationship is unsustainable &amp; both are emotionally stable; give prior hints.</td><td>No warning; cutting off contact (ghosting); breaking up on a <span class="kw">festival or anniversary</span>.</td></tr>
+                  <tr><td><strong>Place (地點)</strong></td><td>Prioritise <span class="kw">safety</span>; choose a <span class="kw">familiar public place</span> (e.g. coffee shop).</td><td>Remote places, rooftops, or places with easy access to <span class="kw">dangerous goods</span>.</td></tr>
+                  <tr><td><strong>Person (態度)</strong></td><td>Initiator: explain clearly &amp; value partner's <span class="kw">efforts</span>. Receiver: adjust negative emotions. Both: reflect on <span class="kw">shortcomings</span>.</td><td>Initiator overly <span class="kw">self-blaming</span>; receiver overly emotional; blaming or insulting.</td></tr>
+                  <tr><td><strong>Thing (事)</strong></td><td><span class="kw">Confirm the decision</span> and explain rational reasons clearly to <span class="kw">minimise harm</span>.</td><td>Refusing to explain or leaving things unclear.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. UNIT 2 STUDY NOTES -->
+      <section class="page-section" id="page-notes-u2">
+        <div class="page-header">
+          <span class="unit-tag">Unit 2 · Sections 2.1–2.4</span>
+          <h1>Unit 2: Adolescents and Intimate Relationships</h1>
+          <p>Understand love vs. sex, interpersonal distances, Hong Kong sexual offence laws, impulse control, and deviant behaviours.</p>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchSubTab('u2','u2-1',this)">2.1 Love &amp; Sex</button>
+          <button class="tab-btn" onclick="switchSubTab('u2','u2-2',this)">2.2 Limits &amp; HK Law</button>
+          <button class="tab-btn" onclick="switchSubTab('u2','u2-3',this)">2.3 Sexual Impulses</button>
+          <button class="tab-btn" onclick="switchSubTab('u2','u2-4',this)">2.4 Deviant Behaviours</button>
+        </div>
+
+        <!-- 2.1 -->
+        <div class="subtab-panel" data-group="u2" id="u2-1">
+          <div class="card">
+            <h2>2.1A Four Perspectives of 'Sex' &amp; 2.1B Love vs. Sex</h2>
+            <div class="grid-4">
+              <div class="card card-teal" style="margin-bottom:0;padding:14px;">
+                <h3>🧬 Biology</h3><p>Gender, body structure, hormones, <span class="kw">reproduction of species</span>.</p>
+              </div>
+              <div class="card card-teal" style="margin-bottom:0;padding:14px;">
+                <h3>🧠 Psychology</h3><p>Human <span class="kw">thoughts and emotions</span>; <span class="kw">personal growth</span>.</p>
+              </div>
+              <div class="card card-teal" style="margin-bottom:0;padding:14px;">
+                <h3>🏛️ Sociology</h3><p><span class="kw">Social values and systems</span>.</p>
+              </div>
+              <div class="card card-teal" style="margin-bottom:0;padding:14px;">
+                <h3>⚖️ Ethics</h3><p>Moral ethics: <span class="kw">respect and equality</span>.</p>
+              </div>
+            </div>
+            <div class="card card-gold" style="margin-top:16px;margin-bottom:0;">
+              <strong>Key Rule:</strong> During <span class="kw">sexual maturity</span>, adolescents should focus on <span class="kw">intimacy</span> and <span class="kw">commitment</span>, avoid excessive pursuit of <span class="kw">passion</span>, and refuse <span class="kw">pre-marital sex</span> (sex must be based on <span class="kw">committed love</span> with a solid foundation).
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.2 -->
+        <div class="subtab-panel" data-group="u2" id="u2-2" style="display:none;">
+          <div class="card">
+            <h2>2.2A Edward Hall's Theory of Interpersonal Distance (人際距離學)</h2>
+            <div class="diagram-box">
+              <svg viewBox="0 0 680 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interpersonal Distance Zones">
+                <ellipse cx="340" cy="132" rx="320" ry="122" fill="#EBF2F2" stroke="#507B7E" stroke-width="2"/>
+                <ellipse cx="340" cy="132" rx="242" ry="93" fill="#FFFFFF" stroke="#507B7E" stroke-width="2"/>
+                <ellipse cx="340" cy="132" rx="166" ry="64" fill="#FDF6E7" stroke="#E7BD70" stroke-width="2"/>
+                <ellipse cx="340" cy="132" rx="94" ry="36" fill="#244D5C"/>
+
+                <text x="340" y="128" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#FFFFFF">Intimate (0–46 cm)</text>
+                <text x="340" y="144" text-anchor="middle" font-size="11" fill="#E7BD70">Lovers, Family</text>
+                <text x="340" y="88" text-anchor="middle" font-size="12" font-weight="bold" fill="#9C711D">Personal (46–120 cm) · Friends, Relatives</text>
+                <text x="340" y="57" text-anchor="middle" font-size="12" font-weight="bold" fill="#244D5C">Social (1.2–3.6 m) · Colleagues, Schoolmates</text>
+                <text x="340" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#507B7E">Public (3.6–7.6 m) · Strangers, Performers &amp; Public</text>
+              </svg>
+            </div>
+            <h3>Four Principles for Setting Limits of Intimacy (訂立親密界線四大原則)</h3>
+            <ol style="padding-left:20px;">
+              <li><span class="kw">Respect partner's wishes</span>: Communicate openly and reach <span class="kw">consensus</span>.</li>
+              <li><span class="kw">Protect physical and mental health</span>: Avoid <span class="kw">unprotected sex</span> to prevent STDs and unwanted pregnancy.</li>
+              <li><span class="kw">Meet family expectations</span>: Do not disappoint parents by crossing the line.</li>
+              <li><span class="kw">Obey the law</span>: Legal age for sexual intercourse in HK is <span class="kw">16</span>.</li>
+            </ol>
+          </div>
+
+          <div class="card card-gold">
+            <h2>⚖️ Hong Kong Crimes Ordinance: Maximum Penalties (必背香港法例刑罰)</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Offence under Crimes Ordinance</th><th>Maximum Penalty</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Rape</strong> (強姦)</td><td><span class="kw">Life imprisonment</span></td></tr>
+                  <tr><td><strong>Unlawful sexual intercourse with a girl under 13</strong></td><td><span class="kw">Life imprisonment</span></td></tr>
+                  <tr><td><strong>Procuring an unlawful sexual act by threats or intimidation</strong></td><td><span class="kw">14 years' imprisonment</span></td></tr>
+                  <tr><td><strong>Indecent assault</strong> (猥褻侵犯)</td><td><span class="kw">10 years' imprisonment</span></td></tr>
+                  <tr><td><strong>Committing indecent conduct towards a child under 16</strong></td><td><span class="kw">10 years' imprisonment</span></td></tr>
+                  <tr><td><strong>Unlawful sexual intercourse with a girl under 16</strong> (even WITH consent!)</td><td><span class="kw">5 years' imprisonment</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>📊 Authentic HK Data: Sexual Knowledge of Form 3–6 Students (FPAHK 2021)</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Question</th><th>Standard Answer</th><th>Male Correct (%)</th><th>Female Correct (%)</th></tr></thead>
+                <tbody>
+                  <tr><td>1. Chance of pregnancy from intercourse 2 weeks before menstruation is slim</td><td><strong>False</strong></td><td>30%</td><td>42%</td></tr>
+                  <tr><td>2. Pregnancy can occur with extra-vaginal ejaculation (withdrawal)</td><td><strong>True</strong></td><td>38%</td><td>47%</td></tr>
+                  <tr><td>3. STDs only affect sexual organs</td><td><strong>False</strong></td><td>63%</td><td>65%</td></tr>
+                  <tr><td>4. One can get HIV/AIDS by sharing drug needles</td><td><strong>True</strong></td><td>73%</td><td>74%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:0.92rem;color:var(--text-muted);"><strong>Key Findings:</strong> Less than <strong>50%</strong> answered Q1–2 (pregnancy/contraception) correctly; <strong>63%–74%</strong> answered Q3–4 (STDs) correctly; overall, <strong>male</strong> respondents had less sexual knowledge.</p>
+          </div>
+        </div>
+
+        <!-- 2.3 -->
+        <div class="subtab-panel" data-group="u2" id="u2-3" style="display:none;">
+          <div class="card">
+            <h2>2.3 Coping with Sexual Fantasies &amp; Impulses (處理性幻想與性衝動)</h2>
+            <p><span class="kw">Sexual impulses</span> are a <strong>natural physiological response</strong> driven by sex hormones (<em>testosterone</em> in males; <em>oestrogen &amp; progesterone</em> in females), sensory stimulation, or sexual fantasies.</p>
+            <div class="grid-3" style="margin-top:14px;">
+              <div class="card card-teal" style="margin-bottom:0;">
+                <h3>1. Cognitive (認知)</h3>
+                <p>Stay away from improper <span class="kw">pornographic information</span>; learn correct sexual <span class="kw">knowledge</span> (e.g. FPAHK, Caritas HK) to boost <span class="kw">self-control</span>.</p>
+              </div>
+              <div class="card card-teal" style="margin-bottom:0;">
+                <h3>2. Attitude (態度)</h3>
+                <p>Set clear <span class="kw">limits on intimacy</span> together; avoid dating alone in <span class="kw">quiet / secluded places</span>; <span class="kw">firmly refuse</span> requests beyond the boundary.</p>
+              </div>
+              <div class="card card-teal" style="margin-bottom:0;">
+                <h3>3. Behavioural (行為)</h3>
+                <p>Establish <span class="kw">healthy lifestyles</span>: hiking, art workshops, volunteering, regular exercise &amp; healthy schedule.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.4 -->
+        <div class="subtab-panel" data-group="u2" id="u2-4" style="display:none;">
+          <div class="card">
+            <h2>2.4A Deviant Behaviours &amp; 4 Types of Emotional Blackmail (Susan Forward)</h2>
+            <div class="grid-4" style="margin-bottom:16px;">
+              <div class="card card-gold" style="margin-bottom:0;padding:14px;">
+                <h3>⚡ Punishers (懲罰者)</h3>
+                <p style="font-size:0.9rem;">Use verbal threats / violence to force compliance out of <strong>fear</strong>.</p>
+              </div>
+              <div class="card card-teal" style="margin-bottom:0;padding:14px;">
+                <h3>😢 Sufferers (苦情者)</h3>
+                <p style="font-size:0.9rem;">Show sadness &amp; pain to manipulate through <strong>guilt</strong>.</p>
+              </div>
+              <div class="card card-gold" style="margin-bottom:0;padding:14px;">
+                <h3>🩹 Self-punishers (自虐者)</h3>
+                <p style="font-size:0.9rem;">Threaten to <strong>harm themselves</strong> to force partner to give in.</p>
+              </div>
+              <div class="card card-teal" style="margin-bottom:0;padding:14px;">
+                <h3>🎁 Tantalisers (引誘者)</h3>
+                <p style="font-size:0.9rem;">Promise <strong>rewards</strong> for compliance, but rarely keep promises.</p>
+              </div>
+            </div>
+            <h3>2.4B Four Consequences &amp; HK Support Organisations</h3>
+            <ul style="padding-left:20px;">
+              <li><strong>Physical &amp; mental health damage:</strong> Bodily injury from physical violence; emotional distress from psychological violence (verbal abuse, threats to leak private images).</li>
+              <li><strong>Legal responsibility:</strong> Assault, criminal intimidation, blackmail, unlawful sex → criminal record harms future prospects.</li>
+              <li><strong>Unwed pregnancy (未婚懷孕):</strong> Huge pressure &amp; disrupts life plans (e.g. Case Study: <em>Hugo &amp; Kate</em>). HK Support: <span class="kw">The Family Planning Association of Hong Kong (FPAHK)</span> &amp; <span class="kw">Mother's Choice (母親的抉擇)</span>.</li>
+              <li><strong>Contracting STDs (感染性病):</strong> Gonorrhea, syphilis, genital warts, HIV. Can damage other organs, cause <span class="kw">infertility</span> or death; <strong>no immunity</strong> after infection.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. KEY VOCABULARY -->
+      <section class="page-section" id="page-vocab">
+        <div class="page-header">
+          <span class="unit-tag">Bilingual Subject Glossary · British English Audio (en-GB)</span>
+          <h1>Key Vocabulary &amp; Concept Definitions</h1>
+          <p>Click 🔊 to hear British English pronunciation. Filter by unit or search any English/Chinese term.</p>
+        </div>
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="filterVocab('all',this)">All Terms (28)</button>
+          <button class="tab-btn" onclick="filterVocab('U1',this)">Unit 1</button>
+          <button class="tab-btn" onclick="filterVocab('U2',this)">Unit 2</button>
+        </div>
+        <input type="text" class="search-input" id="vocabSearch" placeholder="Search English or Chinese term (e.g. consummate, 懲罰者, STD)..." oninput="renderVocab()" />
+        <div class="grid-2" id="vocabGrid"></div>
+      </section>
+
+      <!-- 6. FLASHCARDS -->
+      <section class="page-section" id="page-flashcards">
+        <div class="page-header">
+          <span class="unit-tag">Active Recall · Progressive Hints · Mastery Tracking</span>
+          <h1>Memory Flashcards (記憶閃卡)</h1>
+          <p>Tap a card to flip. Need a nudge before flipping? Click <strong>Show Hint</strong>. Track mastered vs. unmastered cards.</p>
+        </div>
+        <div class="card card-teal" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div><strong>Mastery:</strong> <span id="fcProgressText">0 / 24 mastered</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-secondary" id="fcFilterUnmasteredBtn" onclick="toggleUnmasteredFilter()">Review Unmastered Only (只看未掌握)</button>
+            <button class="btn btn-sm btn-outline" onclick="shuffleFlashcards()">🔀 Shuffle</button>
+          </div>
+        </div>
+        <div class="flashcard-stage" id="fcStage"></div>
+        <div class="fc-controls">
+          <button class="btn btn-outline" onclick="prevFlashcard()">← Previous</button>
+          <button class="btn btn-gold" onclick="markFlashcard(false)">🔄 Not Yet Mastered</button>
+          <button class="btn btn-primary" onclick="markFlashcard(true)">✅ Mastered (已掌握)</button>
+          <button class="btn btn-outline" onclick="nextFlashcard()">Next →</button>
+        </div>
+      </section>
+
+      <!-- 7. MULTIPLE CHOICE -->
+      <section class="page-section" id="page-mc">
+        <div class="page-header">
+          <span class="unit-tag">Level 1–3 · Instant Marking + Mark All Questions</span>
+          <h1>Multiple-Choice Questions (選擇題)</h1>
+          <p>Select an option to check immediately or use <strong>Mark All Questions</strong>. Every question includes an Explanation and Exam Tip.</p>
+        </div>
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="filterMC('all',this)">All (16)</button>
+          <button class="tab-btn" onclick="filterMC('U1',this)">Unit 1 (8)</button>
+          <button class="tab-btn" onclick="filterMC('U2',this)">Unit 2 (8)</button>
+          <button class="btn btn-sm btn-primary" style="margin-left:auto;" onclick="checkAllMC()">✅ Mark All Questions (批改本頁)</button>
+        </div>
+        <div id="mcContainer"></div>
+      </section>
+
+      <!-- 8. TRUE/FALSE & ERROR CORRECTION -->
+      <section class="page-section" id="page-tfcor">
+        <div class="page-header">
+          <span class="unit-tag">Level 1–2 · Classic Exam Traps &amp; Workbook Corrections</span>
+          <h1>True or False &amp; Error Correction (是非及改錯題)</h1>
+          <p>Test your precision on common misconceptions from the textbook and workbooks.</p>
+        </div>
+        <div class="btn-group" style="margin-top:0;margin-bottom:18px;">
+          <button class="btn btn-primary" onclick="checkAllTfCor()">✅ Mark All Questions (批改本頁)</button>
+          <button class="btn btn-outline" onclick="resetAllTfCor()">↺ Reset Page</button>
+        </div>
+        <div id="tfCorContainer"></div>
+      </section>
+
+      <!-- 9. FILL IN THE BLANKS (WITHOUT WORD BANK) -->
+      <section class="page-section" id="page-fill">
+        <div class="page-header">
+          <span class="unit-tag">Level 1–2 · Without Word Bank · Progressive Hints</span>
+          <h1>Fill in the Blanks (不供詞填充)</h1>
+          <p>Type the exact English CES keyword. Synonyms, case differences, and singular/plural variations are accepted. Use <strong>Hint 1 / Hint 2</strong> if stuck!</p>
+        </div>
+        <div class="btn-group" style="margin-top:0;margin-bottom:18px;">
+          <button class="btn btn-primary" onclick="checkAllFill()">✅ Mark All Questions (批改本頁)</button>
+          <button class="btn btn-outline" onclick="resetAllFill()">↺ Reset Page</button>
+        </div>
+        <div id="fillContainer"></div>
+      </section>
+
+      <!-- 10. MATCHING, CLASSIFICATION & SEQUENCING -->
+      <section class="page-section" id="page-matchseq">
+        <div class="page-header">
+          <span class="unit-tag">Level 1–2 · Matching · Classification · Cause-and-Effect Sequencing</span>
+          <h1>Matching, Classification &amp; Sequencing</h1>
+          <p>Match emotional blackmail types, classify real-life scenarios using Sternberg's theory, and order developmental stages.</p>
+        </div>
+        <div class="btn-group" style="margin-top:0;margin-bottom:18px;">
+          <button class="btn btn-primary" onclick="checkAllMatchSeq()">✅ Mark All Questions (批改本頁)</button>
+          <button class="btn btn-outline" onclick="resetAllMatchSeq()">↺ Reset Page</button>
+        </div>
+        <div id="matchSeqContainer"></div>
+      </section>
+
+      <!-- 11. DATA-BASED, SHORT, LONG & OPINION QUESTIONS -->
+      <section class="page-section" id="page-drq">
+        <div class="page-header">
+          <span class="unit-tag">Level 2–3 · Authentic Data · Point-Based Marking + Self-Check</span>
+          <h1>Data-based, Short, Long &amp; Opinion Questions</h1>
+          <p>Write complete English exam answers. Automatic marking checks key points, detects contradictions, and awards partial marks — with a <strong>Self-Check / Teacher Review</strong> option for open-ended responses.</p>
+        </div>
+        <div class="card card-teal" style="font-size:0.92rem;">
+          ℹ️ <strong>Fair Offline Marking Notice:</strong> Automatic checking detects core marking points and warns against contradictions or repeated keywords. Because open-ended English answers can be phrased in many valid ways, please use the <strong>Marking Points, Model Answer &amp; Self-Check</strong> box to verify your final mark or ask your teacher to review.
+        </div>
+        <div class="btn-group" style="margin-top:0;margin-bottom:18px;">
+          <button class="btn btn-primary" onclick="checkAllDRQ()">✅ Mark All Questions (批改本頁)</button>
+          <button class="btn btn-outline" onclick="resetAllDRQ()">↺ Reset Page</button>
+        </div>
+        <div id="drqContainer"></div>
+      </section>
+
+      <!-- 12. EXAMINATION ANSWERING SKILLS -->
+      <section class="page-section" id="page-skills">
+        <div class="page-header">
+          <span class="unit-tag">Exam Strategy · Command Words · Basic → Good → Excellent Answers</span>
+          <h1>Examination Answering Skills (考試答題技巧)</h1>
+          <p>Master HK CES command words, sentence starters, and see how to upgrade a Basic answer to an Excellent full-mark answer.</p>
+        </div>
+
+        <div class="card">
+          <h2>1. Command Words &amp; Useful Sentence Starters</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Command Word</th><th>What Markers Expect</th><th>Useful English Sentence Starters</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Identify / State</strong> (指出)</td><td>Name the concept/factor clearly (1 mark per point).</td><td><em>"According to the Information, one factor is..." / "The deviant behaviour shown is..."</em></td></tr>
+                <tr><td><strong>Explain / Elaborate</strong> (解釋)</td><td>Point + Cite data/case evidence + Link to CES concept (2 marks).</td><td><em>"Firstly, ... For example, the Information shows that ... This leads to ..."</em></td></tr>
+                <tr><td><strong>Analyse Impact</strong> (分析影響)</td><td>Specify stakeholder (victim/abuser), direction (negative), scope (health/legal/prospects).</td><td><em>"This brings a negative impact on [stakeholder] in terms of [scope]. Specifically, ..."</em></td></tr>
+                <tr><td><strong>Suggest / Advise</strong> (建議)</td><td>Give concrete, feasible actions linked to the person's problem.</td><td><em>"To improve the situation, [Person] should ... so that ..."</em></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card card-teal">
+          <h2>2. Answer Progression: Basic → Good → Excellent (英文答案升分示範)</h2>
+          <p><strong>Sample Question (4 marks):</strong> <em>Based on the Information (Case Study: Freddy &amp; Karen Online Love Trap), explain TWO negative impacts of online love traps on adolescents.</em></p>
+          <div class="tier-grid">
+            <div class="tier-card tier-basic">
+              <span class="level-badge level-1">Basic (2/4 · Pass)</span>
+              <p style="margin-top:8px;font-size:0.92rem;">"Freddy felt sad because Karen cheated him. Also, he lost money because he bought bags for her."</p>
+              <p style="margin-top:8px;font-size:0.84rem;color:var(--text-muted);"><strong>Feedback:</strong> Identifies two ideas, but too informal, lacks CES terms (emotional distress, financial loss) and misses specific evidence.</p>
+            </div>
+            <div class="tier-card tier-good">
+              <span class="level-badge level-2">Good (3/4 · Upper)</span>
+              <p style="margin-top:8px;font-size:0.92rem;">"Firstly, online love traps cause emotional distress. Karen used a fake photo and deleted her account, making Freddy upset. Secondly, it causes financial loss as Karen asked Freddy to buy gifts, causing financial difficulties."</p>
+              <p style="margin-top:8px;font-size:0.84rem;color:var(--text-muted);"><strong>Feedback:</strong> Clear CES terms and evidence, but lacks a concluding link responding directly to the question.</p>
+            </div>
+            <div class="tier-card tier-excellent">
+              <span class="level-badge" style="background:var(--green-bg);color:var(--green-text);">Excellent (4/4 · High)</span>
+              <p style="margin-top:8px;font-size:0.92rem;">"<strong>Firstly</strong>, adolescents cheated by online lovers suffer from <strong>emotional distress</strong>. In the Information, Karen used a Korean idol's photo as a fake identity and deleted her account once Freddy stopped buying gifts. Thus, virtual deception causes severe psychological harm.<br><strong>Secondly</strong>, adolescents face <strong>financial loss</strong>. Karen repeatedly asked Freddy to pay for luxury bags until his income could not cover his expenses, showing that fraudsters exploit love for material benefits."</p>
+              <p style="margin-top:8px;font-size:0.84rem;color:var(--green-text);"><strong>Why 4/4:</strong> Follows <strong>T-E-S</strong> (Topic sentence → Evidence + Explanation → Summary link) with formal exam English!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-gold">
+          <h2>3. Top 6 Common Mistakes (常見失分陷阱)</h2>
+          <ul style="padding-left:20px;">
+            <li>Writing <em>"reorganisation"</em> instead of <span class="kw">decline</span> for Stage 4 of relationship development.</li>
+            <li>Confusing <em>"interpersonal relationships"</em> with <span class="kw">intimate relationships</span> (adolescents should avoid premature <strong>intimate</strong> relationships, not friendships!).</li>
+            <li>Saying <em>"verbal communication"</em> instead of <span class="kw">spiritual communication</span> when explaining Infatuation.</li>
+            <li>Confusing <em>"crowded"</em> with <span class="kw">quiet / secluded</span> places when advising how to avoid sexual impulses.</li>
+            <li>Thinking consent makes sex with a girl under 16 legal — <strong>FALSE!</strong> Maximum penalty is <span class="kw">5 years' imprisonment</span> under HK Crimes Ordinance.</li>
+            <li>Copying data blindly without stating the CES concept (always write <strong>Concept + Data Evidence + Explanation</strong>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 13. MISTAKE NOTEBOOK -->
+      <section class="page-section" id="page-mistakes">
+        <div class="page-header">
+          <span class="unit-tag">Targeted Revision · Auto-Collected Errors</span>
+          <h1>Mistake Notebook (錯題簿)</h1>
+          <p>Every incorrect objective question is saved here automatically. Click <strong>Retry Question</strong> to fix and clear it!</p>
+        </div>
+        <div id="mistakesContainer"></div>
+      </section>
+
+      <!-- 14. PROGRESS & SCORE DASHBOARD -->
+      <section class="page-section" id="page-progress">
+        <div class="page-header">
+          <span class="unit-tag">Learning Analytics · Weak-Area Diagnosis · Local Backup</span>
+          <h1>Learning Progress &amp; Score Dashboard</h1>
+          <p>Completion Rate and Graded Score Rate are shown separately so unanswered questions never penalise your score.</p>
+        </div>
+        <div id="progressContainer"></div>
+        <div class="card">
+          <h2>💾 Backup, Restore &amp; Reset Progress</h2>
+          <p style="margin-bottom:12px;">Your progress saves automatically in this browser. Export a <code>.json</code> backup to move your progress between iPad, phone, and computer.</p>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="exportProgress()">⬇️ Export Progress (.json)</button>
+            <label class="btn btn-secondary" style="cursor:pointer;">
+              ⬆️ Import Progress (.json)
+              <input type="file" accept=".json" style="display:none;" onchange="importProgress(event)" />
+            </label>
+            <button class="btn btn-outline" style="color:var(--red-text);border-color:var(--red-border);" onclick="resetAllProgress()">🗑️ Reset All Progress</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer Prev / Next -->
+      <div class="page-footer-nav">
+        <button class="btn btn-secondary" id="prevPageBtn" onclick="stepPage(-1)">← Previous Section</button>
+        <span id="pageIndicator" style="font-size:0.88rem;color:var(--text-muted);font-weight:700;"></span>
+        <button class="btn btn-primary" id="nextPageBtn" onclick="stepPage(1)">Next Section →</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+/* =========================================================
+   S3 CES Module 3.1 Verified Content & Question Bank (Stage 2)
+   Verified S3 CES Module 3.1 (Units 1 & 2) Revision Bank
+   ========================================================= */
+
+const CES_DATA = {
+  vocab: [
+    { unit: "U1", en: "Triangular Theory of Love", zh: "愛情三角理論", def: "Proposed by Robert Sternberg; love consists of three main elements: intimacy, passion, and commitment." },
+    { unit: "U1", en: "Intimacy", zh: "親密", def: "Psychological connection; willingness to share, trust, support, and care about each other's emotional needs." },
+    { unit: "U1", en: "Passion", zh: "激情", def: "Physical attraction; a strong sense of attraction creating a desire to connect with the other person." },
+    { unit: "U1", en: "Commitment", zh: "承諾", def: "Determination to maintain the relationship (short-term: affirming the relationship; long-term: lifelong partner/marriage)." },
+    { unit: "U1", en: "Consummate love", zh: "完整的愛", def: "Intimacy + Passion + Commitment. The most ideal state of love." },
+    { unit: "U1", en: "Companionate love", zh: "友伴的愛", def: "Intimacy + Commitment. Hardest to distinguish from friendship; involves an exclusive relationship." },
+    { unit: "U1", en: "Romantic love", zh: "浪漫的愛", def: "Intimacy + Passion. Sweet together, but lacking commitment." },
+    { unit: "U1", en: "Fatuous love", zh: "虛幻的愛", def: "Passion + Commitment. Strong desire to be together, but lacking deep understanding and emotional consideration." },
+    { unit: "U1", en: "Infatuation", zh: "迷戀", def: "Passion only (not true love). Obsessing with external qualities without spiritual communication." },
+    { unit: "U1", en: "Empty love", zh: "空愛", def: "Commitment only (not true love). Lacking attraction or comfort; maintained only for certain reasons." },
+    { unit: "U1", en: "Liking vs. Loving", zh: "喜歡與愛 (Zick Rubin)", def: "'Liking' is a positive feeling without wanting to possess; 'Loving' entails caring, attachment, and a desire for companionship." },
+    { unit: "U1", en: "Exclusive relationship", zh: "專一關係", def: "A key distinction between lovers and friends: commitment to one partner only." },
+    { unit: "U1", en: "Self-actualisation", zh: "自我實現", def: "Highest level in Maslow's Hierarchy of Needs: realising one's potential and achieving one's ideal self." },
+    { unit: "U1", en: "Identity vs. Identity confusion", zh: "自我認同對角色混淆", def: "Erik Erikson's developmental crisis during adolescence (before Intimacy vs. Isolation in young adulthood)." },
+    { unit: "U1", en: "Five Stages of Grief", zh: "悲傷五階段 (Kübler-Ross)", def: "Denial (否認), Anger (憤怒), Bargaining (懇求), Depression (沮喪), and Acceptance (接受)." },
+
+    { unit: "U2", en: "Pre-marital sex", zh: "婚前性行為", def: "Sexual intercourse before marriage. Adolescents should refuse it as sex requires a solid foundation and commitment." },
+    { unit: "U2", en: "Sexual maturity", zh: "性成熟期", def: "Stage when physical development matures and lovers feel strong physical attraction towards each other." },
+    { unit: "U2", en: "Theory of Interpersonal Distance", zh: "人際距離學 (Edward Hall)", def: "Four distances by relationship depth: Intimate (0–46cm), Personal (46–120cm), Social (1.2–3.6m), Public (3.6–7.6m)." },
+    { unit: "U2", en: "Limits of intimacy", zh: "親密界線", def: "Clear boundaries agreed by lovers based on 4 principles: respect partner's wishes, protect health, meet family expectations, obey the law." },
+    { unit: "U2", en: "Sexual impulses", zh: "性衝動", def: "A natural physiological response during puberty triggered by sex hormones, sensory stimulation, or sexual fantasies." },
+    { unit: "U2", en: "Dating violence", zh: "約會暴力", def: "Physical violence (hitting/pushing) and psychological violence (verbal abuse, threats, threatening to disclose private images)." },
+    { unit: "U2", en: "Emotional blackmail", zh: "情緒勒索 (Susan Forward)", def: "Using threats or inducements to control a partner: Punishers, Sufferers, Self-punishers, Tantalisers." },
+    { unit: "U2", en: "Punishers", zh: "懲罰者", def: "Emotional blackmailers who use verbal threats or violence to make the partner comply out of fear." },
+    { unit: "U2", en: "Sufferers", zh: "苦情者", def: "Emotional blackmailers who show sadness and pain to manipulate the partner through guilt." },
+    { unit: "U2", en: "Self-punishers", zh: "自虐者", def: "Emotional blackmailers who threaten to harm themselves to force the partner to give in." },
+    { unit: "U2", en: "Tantalisers", zh: "引誘者", def: "Emotional blackmailers who promise rewards for compliance, but rarely keep their promises." },
+    { unit: "U2", en: "Sexually-transmitted diseases (STDs)", zh: "性病", def: "Infections (gonorrhea, syphilis, genital warts, HIV) spread via unsafe sex. No immunity after infection; can cause infertility or death." },
+    { unit: "U2", en: "Unwed pregnancy", zh: "未婚懷孕", def: "Pregnancy outside marriage; causes severe stress and disrupts life plans. HK support: FPAHK & Mother's Choice." }
+  ],
+
+  flashcards: [
+    { id: "fc1", unit: "U1", q: "What are the 3 main elements of Robert Sternberg's 'Triangular Theory of Love'?", hint: "Starts with I, P, C (親密、激情、承諾).", a: "Intimacy, Passion, and Commitment.", zh: "心理聯繫、身體吸引、維繫決心" },
+    { id: "fc2", unit: "U1", q: "Which 3 needs can love satisfy? (Which 1 does it NOT satisfy?)", hint: "P, P, S — not about money!", a: "Physical, Psychological, and Social needs. (NOT Financial.)", zh: "生理、心理及社交需要（不包括經濟需要）" },
+    { id: "fc3", unit: "U1", q: "Name the 4 types of friends from lowest to highest intimacy.", hint: "Hi-bye → ... → ... → Soulmate", a: "Hi-bye friend → Ordinary friend → Good friend → Soulmate.", zh: "點頭之交 → 普通朋友 → 好朋友 → 知己" },
+    { id: "fc4", unit: "U1", q: "Name the 5 stages of friendship and love development in order.", hint: "A → B → C → D → T (Stage 4 is NOT reorganisation!)", a: "Acquaintance → Build-up → Continuation → Decline → Termination.", zh: "相識 → 建立 → 持續 → 衰退 → 終止" },
+    { id: "fc5", unit: "U1", q: "According to Zick Rubin, how does 'Loving' differ from 'Liking'?", hint: "Liking = positive feeling only; Loving = 3 deeper feelings.", a: "'Liking' has no desire to possess; 'Loving' entails caring, attachment, and a desire for companionship.", zh: "喜歡沒有佔有慾；愛包含關懷、依戀及陪伴渴望" },
+    { id: "fc6", unit: "U1", q: "Which type of love is hardest to distinguish from friendship, and why?", hint: "Intimacy + Commitment (友伴的愛).", a: "Companionate love. It has more commitment and a desire for an exclusive relationship.", zh: "友伴的愛；它比友誼多了承諾與專一關係的決心" },
+    { id: "fc7", unit: "U1", q: "Name the 3 single-element states that are NOT true love.", hint: "Passion only / Intimacy only / Commitment only.", a: "Passion only = Infatuation; Intimacy only = Liking; Commitment only = Empty love.", zh: "迷戀、喜歡、空愛" },
+    { id: "fc8", unit: "U1", q: "What are the 3 goals of a positive love relationship?", hint: "Emotional needs / Ideal partner / Self-concept.", a: "1. Satisfy emotional needs; 2. Find an ideal partner; 3. Enrich self-concept.", zh: "滿足情感需要、尋找理想伴侶、豐富自我概念" },
+    { id: "fc9", unit: "U1", q: "In Erik Erikson's Theory, what crisis do adolescents face? What about young adults?", hint: "Adolescence = Identity...; Young adulthood = Intimacy...", a: "Adolescence: Identity vs. Identity confusion. Young adulthood: Intimacy vs. Isolation.", zh: "青春期：自我認同對角色混淆；成年早期：親密對孤立" },
+    { id: "fc10", unit: "U1", q: "List the 4 good life skills for a healthy love relationship.", hint: "T, F, E management + C skills.", a: "Time management, Financial management, Emotional management, Communication skills.", zh: "時間、理財、情緒管理及溝通技巧" },
+    { id: "fc11", unit: "U1", q: "What are the 3 main factors leading to the ending of a love relationship?", hint: "P, F, S (個人、家庭、社會).", a: "Personal factors, Family factors, and Social factors.", zh: "個人因素、家庭因素、社會因素" },
+    { id: "fc12", unit: "U1", q: "List Kübler-Ross's Five Stages of Grief.", hint: "D → A → B → D → A", a: "Denial, Anger, Bargaining, Depression, Acceptance.", zh: "否認、憤怒、懇求、沮喪、接受" },
+    { id: "fc13", unit: "U1", q: "What are the 4 key points (skills) for handling a breakup?", hint: "時、地、人、事", a: "Time, Place, Person (attitude), and Thing (reasons & ways).", zh: "時間、地點、人物態度、分手理由與方式" },
+    { id: "fc14", unit: "U2", q: "What are the 4 perspectives for understanding 'sex'?", hint: "B, P, S, E", a: "Biology (reproduction), Psychology (thoughts/growth), Sociology (values/systems), Ethics (respect/equality).", zh: "生物學、心理學、社會學、倫理學" },
+    { id: "fc15", unit: "U2", q: "What should sexual activity in a love relationship be based on?", hint: "Two words: C________ l___", a: "Committed love with a solid foundation (so adolescents should refuse pre-marital sex).", zh: "穩固基礎及承諾的愛情" },
+    { id: "fc16", unit: "U2", q: "List Edward Hall's 4 interpersonal distances from closest to farthest.", hint: "I (0–46cm) → P → S → P", a: "Intimate (0–46cm) → Personal (46–120cm) → Social (1.2–3.6m) → Public (3.6–7.6m).", zh: "親密、個人、社交、公共距離" },
+    { id: "fc17", unit: "U2", q: "State the 4 principles for setting limits of intimacy.", hint: "Partner / Health / Family / Law", a: "1. Respect partner's wishes; 2. Protect physical & mental health; 3. Meet family expectations; 4. Obey the law.", zh: "尊重伴侶意願、保護身心健康、符合家人期望、遵守法律" },
+    { id: "fc18", unit: "U2", q: "What is the legal age for sexual intercourse in HK, and max penalty for sex with a girl under 16?", hint: "Age 16; penalty is under 10 years.", a: "Legal age: 16. Max penalty for unlawful sex with a girl under 16 (even with consent): 5 years' imprisonment.", zh: "合法年齡16歲；最高監禁5年" },
+    { id: "fc19", unit: "U2", q: "HK Crimes Ordinance max penalties: (a) Girl under 13 / Rape, (b) Threats/intimidation, (c) Indecent assault.", hint: "Life / 14 / 10", a: "(a) Life imprisonment; (b) 14 years' imprisonment; (c) 10 years' imprisonment.", zh: "終身監禁 / 14年 / 10年" },
+    { id: "fc20", unit: "U2", q: "What are the 3 ways to cope with sexual fantasies and impulses?", hint: "Cognitive / Attitude / Behavioural", a: "1. Stay away from porn & learn correct knowledge; 2. Set limits together & avoid quiet/secluded places; 3. Establish healthy lifestyles.", zh: "遠離色情資訊、共同訂立界線、建立健康生活模式" },
+    { id: "fc21", unit: "U2", q: "What are the 2 forms of dating violence?", hint: "Body vs. Words/Threats", a: "Physical violence (hitting, pushing) and Psychological violence (verbal abuse, insults, threats).", zh: "身體暴力及心理暴力" },
+    { id: "fc22", unit: "U2", q: "Name the 4 types of emotional blackmail (Susan Forward).", hint: "P, S, S-p, T", a: "Punishers (fear/threats), Sufferers (guilt), Self-punishers (self-harm threats), Tantalisers (empty reward promises).", zh: "懲罰者、苦情者、自虐者、引誘者" },
+    { id: "fc23", unit: "U2", q: "Name 2 Hong Kong organisations supporting unwed pregnant adolescent girls.", hint: "FPAHK & M______'s C_____", a: "The Family Planning Association of Hong Kong (FPAHK) and Mother's Choice.", zh: "香港家庭計劃指導會（家計會）及母親的抉擇" },
+    { id: "fc24", unit: "U2", q: "Name 2 key facts about STDs and contraception misconceptions.", hint: "Immunity? Safe period? Condoms?", a: "1. No immunity after contracting an STD; STDs affect other organs too. 2. Safe periods & withdrawal do NOT prevent pregnancy; condoms cannot 100% avoid STDs.", zh: "感染性病不會產生免疫力；安全期及體外射精不可靠" }
+  ],
+
+  mc: [
+    { id: "mc1", unit: "U1", level: 1, q: "Which of the following needs can love satisfy? (i) Physical  (ii) Psychological  (iii) Financial  (iv) Social", options: ["A. (i), (ii) and (iii) only", "B. (i), (ii) and (iv) only", "C. (i), (iii) and (iv) only", "D. (ii), (iii) and (iv) only"], ans: 1, explain: "Love fulfils physical, psychological, and social needs, not financial needs.", tip: "Watch out for the distractor 'Financial' — never measure love by money!" },
+    { id: "mc2", unit: "U1", level: 1, q: "Which are the main elements of Sternberg's 'Triangular Theory of Love'? (i) Respect  (ii) Passion  (iii) Intimacy  (iv) Commitment", options: ["A. (i), (ii) and (iii) only", "B. (i), (ii) and (iv) only", "C. (i), (iii) and (iv) only", "D. (ii), (iii) and (iv) only"], ans: 3, explain: "The three elements are Intimacy (親密), Passion (激情), and Commitment (承諾).", tip: "Respect is a proper attitude (Section 1.2B), not one of Sternberg's 3 elements." },
+    { id: "mc3", unit: "U1", level: 2, q: "Sophie and Jack met at a party, fell in love quickly, and married soon after, but constantly argue because they do not know each other well. What type of love is this?", options: ["A. Romantic love", "B. Companionate love", "C. Fatuous love", "D. Consummate love"], ans: 2, explain: "Fatuous love (虛幻的愛) combines Passion + Commitment without Intimacy (deep understanding).", tip: "Whirlwind / rushed marriage without understanding = Fatuous love." },
+    { id: "mc4", unit: "U1", level: 2, q: "John follows an online influencer, watches her live streams and comments daily, though she never meets followers in person. This belongs to:", options: ["A. Empty love", "B. Liking", "C. Infatuation", "D. Friendship"], ans: 2, explain: "Infatuation (迷戀) involves Passion ONLY — obsessing with external qualities without real spiritual communication.", tip: "One-sided admiration of an idol/influencer = Infatuation (not true love)." },
+    { id: "mc5", unit: "U1", level: 1, q: "According to Erik Erikson's 'Theory of Psychosocial Development', what developmental crisis do adolescents experience?", options: ["A. Trust vs. suspicion", "B. Diligence vs. inferiority", "C. Identity vs. identity confusion", "D. Intimacy vs. isolation"], ans: 2, explain: "Adolescents experience 'Identity vs. Identity confusion' (自我認同對角色混淆).", tip: "Do not confuse Adolescence (Identity) with Young Adulthood (Intimacy vs. isolation)." },
+    { id: "mc6", unit: "U1", level: 1, q: "Which life skills help adolescents build healthy love relationships? (i) Time management (ii) Financial management (iii) Emotional management (iv) Communication skills", options: ["A. (i), (ii) and (iii) only", "B. (i), (ii) and (iv) only", "C. (ii), (iii) and (iv) only", "D. All of the above"], ans: 3, explain: "All four life skills are essential for maintaining a healthy, balanced love relationship.", tip: "Remember T-F-E-C: Time, Financial, Emotional, Communication." },
+    { id: "mc7", unit: "U1", level: 2, q: "Simon's girlfriend broke up with him, yet he texts her daily thinking 'We're just in a cooling-off period; she'll get back with me.' Which stage of grief is this?", options: ["A. Bargaining", "B. Denial", "C. Anger", "D. Acceptance"], ans: 1, explain: "Denial (否認): refusing to accept that the breakup is real.", tip: "Keywords like 'impossible', 'just cooling off', 'won't really break up' signal Denial." },
+    { id: "mc8", unit: "U1", level: 2, q: "Which breakup handling skills are correct? (i) Avoid breaking up without warning (ii) Break up on a festival (iii) Choose a familiar public place (iv) Cut off contact instead of negotiating", options: ["A. (i) and (ii) only", "B. (i) and (iii) only", "C. (ii) and (iii) only", "D. (iii) and (iv) only"], ans: 1, explain: "Give prior hints and meet in a safe, familiar public place. Never ghost or pick a festival/anniversary.", tip: "Check Time (no festivals/no sudden shock) and Place (safe public venue)." },
+
+    { id: "mc9", unit: "U2", level: 1, q: "Which should be the basis for engaging in sexual activity within a love relationship?", options: ["A. Physical appearance of both parties", "B. Committed love", "C. Friends' advice", "D. Material abundance"], ans: 1, explain: "Sex must be based on committed love with a solid foundation (穩固基礎及承諾的愛情).", tip: "Sex is only one way to express love — never a test or proof of love." },
+    { id: "mc10", unit: "U2", level: 1, q: "In Edward Hall's Theory of Interpersonal Distance, which relationships belong to 'intimate distance' (0–46 cm)? (i) Colleague (ii) Lover (iii) Couple (iv) Friend", options: ["A. (i) and (iii) only", "B. (i) and (iv) only", "C. (ii) and (iii) only", "D. (ii) and (iv) only"], ans: 2, explain: "Intimate distance is for lovers, couples, and close family. Friends = Personal; Colleagues = Social.", tip: "Distinguish Intimate (lovers/family) from Personal (friends/relatives)." },
+    { id: "mc11", unit: "U2", level: 2, q: "Under Hong Kong's Crimes Ordinance, what is the maximum penalty for unlawful sexual intercourse with a girl under 16 (even if she consents)?", options: ["A. 1 year's imprisonment", "B. 5 years' imprisonment", "C. 10 years' imprisonment", "D. 14 years' imprisonment"], ans: 1, explain: "Even with the girl's consent, unlawful sexual intercourse with a girl under 16 carries a maximum penalty of 5 years' imprisonment.", tip: "Memorise the ladder: Under 16 = 5 yrs | Indecent assault = 10 yrs | Threats = 14 yrs | Under 13 / Rape = Life." },
+    { id: "mc12", unit: "U2", level: 2, q: "What is the maximum penalty under Hong Kong law for procuring an unlawful sexual act by threats or intimidation?", options: ["A. 1 year", "B. 5 years", "C. 14 years", "D. Life imprisonment"], ans: 2, explain: "Using threats or intimidation to compel an unlawful sexual act carries a maximum penalty of 14 years' imprisonment.", tip: "Threats/intimidation = 14 years." },
+    { id: "mc13", unit: "U2", level: 3, q: "Which statements about STDs are correct? (i) Common STDs include gonorrhea, syphilis and genital warts (ii) Condoms fully avoid STDs (iii) Some STDs have no obvious symptoms (iv) STDs only affect sex organs", options: ["A. (i) and (iii) only", "B. (i) and (iv) only", "C. (ii) and (iii) only", "D. (ii) and (iv) only"], ans: 0, explain: "(ii) is FALSE (condoms cannot 100% guarantee avoiding all STDs) and (iv) is FALSE (STDs also damage other organs and can cause infertility or death).", tip: "Beware of absolute words like 'fully' or 'only' in CES MC questions!" },
+    { id: "mc14", unit: "U2", level: 1, q: "Which practices help reduce sexual fantasies and impulses? (i) Sending intimate photos (ii) Being alone in a secluded place (iii) Setting clear boundaries (iv) Exploring shared interests", options: ["A. (i) and (ii) only", "B. (i) and (iii) only", "C. (ii) and (iv) only", "D. (iii) and (iv) only"], ans: 3, explain: "Setting clear intimacy boundaries and engaging in healthy shared hobbies strengthen self-control.", tip: "Healthy lifestyle + clear limits = effective impulse control." },
+    { id: "mc15", unit: "U2", level: 1, q: "Which behaviours constitute dating violence? (i) Verbally insulting the partner (ii) Forcing the partner to have sex (iii) Harming the partner physically (iv) Not giving expensive gifts", options: ["A. (i), (ii) and (iii) only", "B. (i), (iii) and (iv) only", "C. (ii), (iii) and (iv) only", "D. All of the above"], ans: 0, explain: "Dating violence covers physical violence (iii), sexual coercion (ii), and psychological/verbal violence (i).", tip: "Remember dating violence is NOT just hitting — verbal abuse and threats count too!" },
+    { id: "mc16", unit: "U2", level: 2, q: "Lily tells Jay: 'If you keep chatting with female colleagues, we'll break up!' What type of emotional blackmail is this?", options: ["A. Punishers", "B. Sufferers", "C. Self-punishers", "D. Tantalisers"], ans: 0, explain: "Punishers (懲罰者) use verbal threats (such as threatening to break up) to force compliance out of fear.", tip: "Threatening breakup or harm to partner = Punisher; threatening self-harm = Self-punisher." }
+  ],
+
+  tf: [
+    { id: "tf1", unit: "U1", level: 1, q: "Adolescents should not measure love relationships based on money or material things.", ans: true, explain: "True! Financial management in dating means spending rationally and not measuring love by money.", tip: "Key principle of financial management in dating." },
+    { id: "tf2", unit: "U1", level: 2, q: "According to Kübler-Ross, everyone must go through all five stages of grief in strict order after a breakup.", ans: false, explain: "False! The five stages may NOT occur in strict sequence, and not everyone experiences all five stages.", tip: "Watch out for extreme words like 'must' or 'strict order'." },
+    { id: "tf3", unit: "U2", level: 1, q: "Sexual impulses during puberty are a natural physiological response caused by hormone secretion and sensory stimulation.", ans: true, explain: "True! Sexual impulses are natural during puberty (Testosterone in males; Oestrogen & Progesterone in females).", tip: "The key is learning healthy ways to cope, not feeling ashamed." },
+    { id: "tf4", unit: "U2", level: 2, q: "Once a person contracts an STD and recovers, their body develops immunity so they cannot catch the same STD again.", ans: false, explain: "False! The human body does NOT develop immunity after contracting an STD; unsafe sex can lead to re-infection.", tip: "High-frequency exam fact: NO immunity for STDs!" }
+  ],
+
+  correction: [
+    { id: "c1", unit: "U1", level: 2, sentence: "The five stages of friendship and love are: acquaintance, build-up, continuation, <u>reorganisation</u> and termination.", wrong: "reorganisation", answers: ["decline"], explain: "Stage 4 is 'decline' (衰退), not reorganisation.", tip: "Remember A-B-C-D-T." },
+    { id: "c2", unit: "U1", level: 2, sentence: "'Infatuation' only involves passion, with no <u>verbal</u> communication between the two.", wrong: "verbal", answers: ["spiritual", "emotional"], explain: "Infatuation obsesses over external qualities and lacks 'spiritual' communication (心靈溝通).", tip: "Common exam trap: Infatuation lacks spiritual (not verbal) communication." },
+    { id: "c3", unit: "U1", level: 2, sentence: "When adolescents fall in love, they can clarify their criteria for <u>further study</u>.", wrong: "further study", answers: ["mate selection", "choosing a partner", "partner selection"], explain: "A positive love relationship helps clarify 'mate selection' (擇偶) criteria.", tip: "Common exam trap: Dating helps clarify mate selection criteria." },
+    { id: "c4", unit: "U1", level: 2, sentence: "Adolescents are not fully mature mentally. They should not develop <u>interpersonal</u> relationships too early.", wrong: "interpersonal", answers: ["intimate", "love", "romantic"], explain: "Normal interpersonal relationships (friendships) are healthy; adolescents should not develop 'intimate' (親密) relationships too early.", tip: "Common exam trap: Distinguish normal interpersonal friendships from premature intimate relationships." },
+    { id: "c5", unit: "U2", level: 2, sentence: "Adolescents should plan their dates carefully and avoid being alone in <u>crowded</u> places.", wrong: "crowded", answers: ["quiet", "secluded", "remote", "private"], explain: "Avoid being alone in 'quiet' or 'secluded' (僻靜) places to contain sexual impulses.", tip: "Common exam trap: Avoid quiet/secluded places, not crowded public places." },
+    { id: "c6", unit: "U2", level: 2, sentence: "Psychological violence refers to <u>physical</u> abuse and threats against the other person.", wrong: "physical", answers: ["verbal"], explain: "Psychological violence refers to 'verbal' (言語) abuse and threats.", tip: "Common exam trap: Psychological violence involves verbal abuse and threats." }
+  ],
+
+  fill: [
+    { id: "f1", unit: "U1", level: 1, before: "A healthy interpersonal relationship is a ", after: " street requiring mutual consensus.", answers: ["two-way", "two way", "2-way"], hint1: "Chinese clue: 雙向的", hint2: "Letters: t__-___" },
+    { id: "f2", unit: "U1", level: 1, before: "One important distinction between lovers and friends is the determination to maintain an ", after: " relationship.", answers: ["exclusive"], hint1: "Chinese clue: 專一的", hint2: "Letters: e________" },
+    { id: "f3", unit: "U1", level: 2, before: "Lovers learn to fill the gaps in a relationship and strengthen ", after: " through spiritual communication.", answers: ["self-understanding", "self understanding"], hint1: "Chinese clue: 自我認識", hint2: "Letters: s___-_____________" },
+    { id: "f4", unit: "U1", level: 1, before: "When both parties consider each other as ideal partners, they can move on to ", after: " and form a family.", answers: ["marriage", "get married", "marry"], hint1: "Chinese clue: 結婚", hint2: "Letters: m_______" },
+    { id: "f5", unit: "U1", level: 1, before: "The five stages of grief are denial, anger, bargaining, depression and ", after: ".", answers: ["acceptance"], hint1: "Chinese clue: 接受", hint2: "Letters: a_________" },
+    { id: "f6", unit: "U2", level: 2, before: "When adolescents enter ", after: ", both parties are more likely to feel physically attracted to each other.", answers: ["sexual maturity"], hint1: "Chinese clue: 性成熟期", hint2: "Letters: s_____ m_______" },
+    { id: "f7", unit: "U2", level: 1, before: "Adolescents should focus on intimacy and commitment, and avoid excessive pursuit of ", after: ".", answers: ["passion", "passions"], hint1: "Chinese clue: 激情", hint2: "Letters: p______" },
+    { id: "f8", unit: "U2", level: 1, before: "Sex must be based on committed love; therefore, adolescents should refuse ", after: " sex.", answers: ["pre-marital", "premarital", "pre marital"], hint1: "Chinese clue: 婚前", hint2: "Letters: p__-_______" },
+    { id: "f9", unit: "U2", level: 1, before: "Exaggerated and inaccurate ", after: " information can trigger sexual fantasies and impulses.", answers: ["pornographic", "improper pornographic"], hint1: "Chinese clue: 色情的", hint2: "Letters: p___________" },
+    { id: "f10", unit: "U2", level: 1, before: "Dating violence includes ", after: " and psychological violence.", answers: ["physical"], hint1: "Chinese clue: 身體的", hint2: "Letters: p_______" }
+  ],
+
+  matching: [
+    { id: "m1", unit: "U2", prompt: "Make the partner compromise by threatening to harm themselves (自虐者)", ans: "Self-punishers" },
+    { id: "m2", unit: "U2", prompt: "Force the partner to give in using verbal threats or violence (懲罰者)", ans: "Punishers" },
+    { id: "m3", unit: "U2", prompt: "Control the partner through promises or rewards rarely kept (引誘者)", ans: "Tantalisers" },
+    { id: "m4", unit: "U2", prompt: "Control the partner by showing sadness and making them feel guilty (苦情者)", ans: "Sufferers" }
+  ],
+  matchingOptions: ["Punishers", "Sufferers", "Self-punishers", "Tantalisers"],
+
+  classify: [
+    { id: "cl1", unit: "U1", prompt: "Cody plays basketball well. A girl's heart races when watching him, though they never talk.", ans: "Infatuation (Passion only)" },
+    { id: "cl2", unit: "U1", prompt: "A couple have dated for 6 months and feel sweet, yet one secretly looks for a better partner online.", ans: "Romantic love (Intimacy + Passion)" },
+    { id: "cl3", unit: "U1", prompt: "Two classmates study together daily and trust each other, but feel no physical attraction or desire to date.", ans: "Liking (Intimacy only)" },
+    { id: "cl4", unit: "U1", prompt: "A couple are each other's soulmates, deeply attracted, and committed to staying together forever.", ans: "Consummate love (I + P + C)" }
+  ],
+  classifyOptions: ["Infatuation (Passion only)", "Romantic love (Intimacy + Passion)", "Liking (Intimacy only)", "Consummate love (I + P + C)"],
+
+  sequences: [
+    {
+      id: "seq1", unit: "U1", title: "Order the 5 Stages of Relationship Development (from Start to End)",
+      correctOrder: ["Acquaintance (相識)", "Build-up (建立)", "Continuation (持續)", "Decline (衰退)", "Termination (終止)"],
+      initialOrder: ["Continuation (持續)", "Acquaintance (相識)", "Termination (終止)", "Build-up (建立)", "Decline (衰退)"]
+    },
+    {
+      id: "seq2", unit: "U1", title: "Order Kübler-Ross's 5 Stages of Grief (Classic Sequence)",
+      correctOrder: ["Denial (否認)", "Anger (憤怒)", "Bargaining (懇求)", "Depression (沮喪)", "Acceptance (接受)"],
+      initialOrder: ["Anger (憤怒)", "Denial (否認)", "Depression (沮喪)", "Bargaining (懇求)", "Acceptance (接受)"]
+    }
+  ],
+
+  drq: [
+    {
+      id: "drq1", unit: "U1", level: 2, marks: 4, isOpenEnded: false,
+      title: "Short Answer: 'Liking' vs. 'Loving' (Zick Rubin)",
+      context: "Based on Section 1.1C: Zick Rubin's Liking and Loving Theory.",
+      question: "According to Zick Rubin's theory of 'Liking and Loving', explain the meaning of 'liking' and 'loving'. (4 marks)",
+      criteria: [
+        { label: "Liking: positive feeling (respect/admire)", keywords: ["positive", "good feeling", "respect", "admire"] },
+        { label: "Liking: no desire to possess / do anything for", keywords: ["not involve", "no desire", "without", "possess", "not want to possess"] },
+        { label: "Loving: caring and attachment", keywords: ["care", "caring", "attach", "attachment"] },
+        { label: "Loving: desire for companionship / coexistence", keywords: ["companion", "companionship", "coexistence", "together", "intimacy"] }
+      ],
+      contradictions: [
+        { pattern: /liking.{0,30}desire to possess/i, msg: "Contradiction detected: 'Liking' does NOT involve a desire to possess the other person." }
+      ],
+      modelAnswer: "• 'Liking' is a positive feeling (1) that does not involve a desire to do anything for or possess the other person (1).\n• 'Loving' is a feeling of caring and attachment (1) that involves a desire for companionship and coexistence (1).",
+      examTip: "Always give TWO points for 'liking' and TWO points for 'loving' to secure all 4 marks."
+    },
+    {
+      id: "drq2", unit: "U1", level: 2, marks: 4, isOpenEnded: false,
+      title: "Data-based Question: HK Breakup Survey (FPAHK 2021)",
+      context: "Authentic Data (FPAHK Youth Sexuality Study 2021, Form 1–6 students): Top reasons for breakup — 'Incompatible personalities' (Girls: 60%, Boys: 54%); 'Loss of feeling for the other party' (Girls: 47%, Boys: 36%); 'Lack of mutual understanding' (Boys: 33%, Girls: 32%); 'To focus on academic studies' (Girls: 22%, Boys: 18%).",
+      question: "Using the survey data, identify the TWO most common reasons for breakup among Hong Kong secondary students and cite relevant percentages. (4 marks)",
+      criteria: [
+        { label: "Reason 1: Incompatible personalities", keywords: ["incompatible", "personalit"] },
+        { label: "Accurate data citation for Reason 1 (60% girls / 54% boys)", keywords: ["60", "54"] },
+        { label: "Reason 2: Loss of feeling for the other party", keywords: ["loss of feeling", "lost feeling", "fade", "fading"] },
+        { label: "Accurate data citation for Reason 2 (47% girls / 36% boys)", keywords: ["47", "36"] }
+      ],
+      contradictions: [],
+      modelAnswer: "• Firstly, 'incompatible personalities' is the main reason for secondary students to break up (1), accounting for 60% of female respondents and 54% of male respondents (1).\n• Secondly, 'loss of feeling for the other party' is another major reason (1), cited by 47% of female respondents and 36% of male respondents (1).",
+      examTip: "In data-based questions, always pair the trend/reason WITH exact figures from the chart!"
+    },
+    {
+      id: "drq3", unit: "U1", level: 3, marks: 4, isOpenEnded: false,
+      title: "Case Study: Alice & Jacob's Breakup (Breakup Handling Scenario)",
+      context: "S5 students Alice and Jacob dated for 2 years aiming for HKDSE. Later Alice decided to study art in Germany; they had less time and fewer common topics. On their 3rd anniversary, Alice met Jacob in a coffee shop, clearly explained her reason and broke up. Seeing Jacob depressed later, Alice blamed herself heavily.",
+      question: "State ONE appropriateness and ONE room for improvement in how Alice handled the breakup, with explanations. (4 marks)",
+      criteria: [
+        { label: "Appropriateness (Place: coffee shop / safe public place OR Thing: clearly explained reasons)", keywords: ["coffee shop", "public", "safe", "explain", "reason", "clear"] },
+        { label: "Explanation for appropriateness (avoid remote/ensure safety OR clear decision)", keywords: ["remote", "safety", "decision", "understand", "minimise harm"] },
+        { label: "Room for improvement (Time: 3rd anniversary OR Person: excessive self-blame)", keywords: ["anniversary", "festival", "special", "self-blame", "blame herself", "blames herself"] },
+        { label: "Explanation for improvement (avoid deepening hurt OR avoid negative emotions)", keywords: ["hurt", "deepen", "negative emotion", "mindset", "adjust", "upset"] }
+      ],
+      contradictions: [
+        { pattern: /anniversary.{0,25}appropriate/i, msg: "Check carefully: Breaking up on an anniversary is a ROOM FOR IMPROVEMENT, not appropriate!" }
+      ],
+      modelAnswer: "• Appropriateness [Place]: Alice met Jacob in a coffee shop (1) to avoid remote places and ensure the safety of both parties (1). [OR Thing: Alice clearly explained the reasons for breaking up (1), making the decision clear to Jacob (1).]\n• Room for improvement [Time]: Alice should not break up on their 3rd anniversary (1) to avoid deepening Jacob's hurt (1). [OR Person: Alice should adjust her mindset and avoid excessive self-blame (1) so she does not get trapped in negative emotions (1).]",
+      examTip: "Use the 'Time, Place, Person, Thing' framework as your mental checklist for any breakup case!"
+    },
+    {
+      id: "drq4", unit: "U2", level: 2, marks: 4, isOpenEnded: false,
+      title: "Data-based Question: Sexual Knowledge Survey (FPAHK 2021)",
+      context: "Authentic Data (FPAHK 2021, Form 3–6 students): Q1 'Intercourse 2 weeks before menstruation has slim pregnancy chance' (False — Boys 30%, Girls 42% correct); Q2 'Pregnancy can occur with withdrawal' (True — Boys 38%, Girls 47% correct); Q3 'STDs only affect sex organs' (False — Boys 63%, Girls 65% correct); Q4 'HIV via shared drug needles' (True — Boys 73%, Girls 74% correct).",
+      question: "Based on the table, describe TWO features of Hong Kong secondary students' sexual knowledge, supported by data. (4 marks)",
+      criteria: [
+        { label: "Feature 1: Insufficient contraception/pregnancy knowledge (<50% correct in Q1–2)", keywords: ["contraception", "pregnancy", "insufficient", "low", "less than 50", "below 50", "weak"] },
+        { label: "Evidence for Feature 1 (30–47% in Q1–2)", keywords: ["30", "42", "38", "47", "50%"] },
+        { label: "Feature 2: Better STD knowledge (63–74% in Q3–4) OR Males scored lower than females", keywords: ["std", "higher", "better", "male", "boys", "lower", "less"] },
+        { label: "Evidence for Feature 2 (63–74% OR comparing male vs female %)", keywords: ["63", "65", "73", "74", "female", "girls"] }
+      ],
+      contradictions: [],
+      modelAnswer: "• Firstly, secondary students have insufficient knowledge of pregnancy and contraception (1): less than 50% answered Q1 (30% males, 42% females) and Q2 (38% males, 47% females) correctly (1).\n• Secondly, students have better knowledge of STDs than contraception (1), with 63%–74% answering Q3 and Q4 correctly (1). [OR: Overall, male respondents had less sexual knowledge than female respondents across all four questions (1+1).]",
+      examTip: "Distinguish 'Data Evidence' (exact %) from 'Conclusion/Feature' (what the numbers mean)."
+    },
+    {
+      id: "drq5", unit: "U2", level: 3, marks: 6, isOpenEnded: false,
+      title: "Case Study: Leo & Ella / Mandy & Mark (Breakup Handling Scenario)",
+      context: "Case 1: S3 student Leo (age ~14–15) asked his girlfriend Ella for sex on his birthday as 'proof of love'. When she refused, he threatened to break up, so she reluctantly agreed.\nCase 2: S3 student Mandy checked Mark's phone, banned female friends, threatened to harm him, and slapped and scolded him loudly in a restaurant.",
+      question: "(a) Identify ONE deviant behaviour in Case 1 and ONE in Case 2 with evidence (4 marks). (b) Explain ONE potential consequence for either case (2 marks).",
+      criteria: [
+        { label: "Case 1 behaviour (Emotional blackmail / Pre-marital sex)", keywords: ["emotional blackmail", "punisher", "pre-marital", "premarital"] },
+        { label: "Case 1 evidence (threatened to break up / proof of love)", keywords: ["break up", "threaten", "proof", "refuse", "fear"] },
+        { label: "Case 2 behaviour (Dating violence / physical & psychological violence / emotional blackmail)", keywords: ["dating violence", "physical", "psychological", "verbal", "blackmail"] },
+        { label: "Case 2 evidence (slapped / scolded / insulted / threatened to harm)", keywords: ["slap", "scold", "insult", "harm", "restaurant", "public"] },
+        { label: "Consequence named (Unwed pregnancy / Legal responsibility / Physical & mental health / STDs)", keywords: ["pregnancy", "legal", "illegal", "criminal", "health", "mental", "injury", "std"] },
+        { label: "Clear elaboration linked to Case 1 or 2 (e.g. under 16 illegal, assault/intimidation, life plans)", keywords: ["under 16", "minor", "5 years", "assault", "intimidation", "pressure", "life plan", "distress"] }
+      ],
+      contradictions: [
+        { pattern: /legal.{0,20}consent/i, msg: "Careful! Under HK law, sex with a girl under 16 is ILLEGAL even if she gives consent." }
+      ],
+      modelAnswer: "(a) Case 1: Emotional blackmail (1) — Leo threatened to break up with Ella when she refused sex, forcing her to comply out of fear (1). [OR Pre-marital sex.]\nCase 2: Dating violence (physical and psychological violence) (1) — Mandy slapped Mark and insulted him loudly in a restaurant (1).\n(b) Consequence (any 1, 2 marks): Leo faces legal responsibility (1) because unlawful sexual intercourse with a girl under 16 is a criminal offence in HK carrying up to 5 years' imprisonment regardless of consent (1). [OR Ella risks unwed pregnancy / Mark suffers physical & mental health damage / Mandy faces assault & intimidation charges.]",
+      examTip: "Always label parts (a) and (b) clearly so the marker can award every point easily!"
+    },
+    {
+      id: "drq6", unit: "U2", level: 3, marks: 6, isOpenEnded: true,
+      title: "Long Answer & Opinion/Suggestion: Protecting Adolescents in Intimate Relationships",
+      context: "Many Secondary 3 students face peer pressure, online love traps (like Freddy & Karen), or requests to cross intimate boundaries (like Ella & Leo).",
+      question: "Suggest THREE practical ways adolescents can protect themselves and maintain healthy intimate relationships. Explain each suggestion clearly. (6 marks)",
+      criteria: [
+        { label: "Suggestion 1: Set clear limits on intimacy & communicate / firmly refuse", keywords: ["limit", "boundary", "boundaries", "refuse", "reject", "communicate", "consensus", "wishes"] },
+        { label: "Suggestion 2: Avoid secluded/quiet places & stay away from porn / learn correct knowledge", keywords: ["quiet", "secluded", "alone", "porn", "knowledge", "fpahk", "caritas", "self-control"] },
+        { label: "Suggestion 3: Establish healthy lifestyles / hobbies OR verify online identity / seek help from parents/teachers", keywords: ["healthy", "hobby", "hobbies", "lifestyle", "exercise", "volunteer", "verify", "fake", "seek help", "parents", "teacher", "social worker", "respect", "equal"] },
+        { label: "Clear explanation of how suggestions protect health / prevent offences / build respect", keywords: ["protect", "prevent", "avoid", "reduce", "respect", "safe", "impulse", "harm", "law"] }
+      ],
+      contradictions: [],
+      modelAnswer: "Any THREE well-explained suggestions (2 marks each: 1 for suggestion + 1 for explanation):\n1. Set clear limits of intimacy together (1): Communicate openly about acceptable behaviours and firmly refuse requests that cross the boundary to protect physical and mental health (1).\n2. Avoid dating alone in quiet or secluded places and stay away from pornographic information (1): This reduces sensory stimulation and helps adolescents maintain self-control over sexual impulses (1).\n3. Establish healthy lifestyles and seek help when needed (1): Join meaningful hobbies like hiking or volunteering, and seek support from trusted parents, teachers, or organisations (e.g. FPAHK) if facing emotional blackmail or dating violence (1).",
+      examTip: "For open-ended suggestion questions, use 'Firstly / Secondly / Thirdly' and always explain HOW each action helps!"
+    }
+  ]
+};
+
+
+/* =========================================================
+   S3 CES Module 3.1 Interactive Revision Hub — Engine (Stage 2)
+   100% Static · Offline LocalStorage · Smart Rule Grading
+   ========================================================= */
+
+const STORAGE_KEY = "s3_ces_m31_stage2_v2";
+
+const PAGE_ORDER = [
+  "home", "maps", "notes-u1", "notes-u2", "vocab", "flashcards",
+  "mc", "tfcor", "fill", "matchseq", "drq", "skills", "mistakes", "progress"
+];
+
+let state = loadState();
+let currentPage = "home";
+let vocabFilter = "all";
+let mcFilter = "all";
+
+let fcDeck = [...CES_DATA.flashcards];
+let fcIndex = 0;
+let fcUnmasteredOnly = false;
+let fcHintVisible = false;
+
+function defaultState() {
+  return {
+    mc: {},
+    tf: {},
+    correction: {},
+    fill: {},
+    fillHints: {},   // { f1: 0/1/2 }
+    match: {},
+    classify: {},
+    seq: {},         // { seq1: { order: [...], correct: bool, graded: bool } }
+    drq: {},         // { drq1: { text, earned, max, hit, miss, warnings, graded, selfCheck } }
+    flashcards: {},
+    mistakes: {}     // { "mc:mc1": true, ... }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    return Object.assign(defaultState(), JSON.parse(raw));
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateAllBadgesAndStats();
+}
+
+/* ---------- Navigation ---------- */
+function navigateTo(pageId) {
+  if (!PAGE_ORDER.includes(pageId)) return;
+  currentPage = pageId;
+
+  document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+  const target = document.getElementById("page-" + pageId);
+  if (target) target.classList.add("active");
+
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.page === pageId);
+  });
+
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("sidebarOverlay").classList.remove("open");
+
+  if (pageId === "mistakes") renderMistakes();
+  if (pageId === "progress") renderProgressDashboard();
+  if (pageId === "flashcards") renderFlashcard();
+
+  updateFooterNav();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function stepPage(delta) {
+  const idx = PAGE_ORDER.indexOf(currentPage);
+  const next = idx + delta;
+  if (next >= 0 && next < PAGE_ORDER.length) navigateTo(PAGE_ORDER[next]);
+}
+
+function updateFooterNav() {
+  const idx = PAGE_ORDER.indexOf(currentPage);
+  const prevBtn = document.getElementById("prevPageBtn");
+  const nextBtn = document.getElementById("nextPageBtn");
+  prevBtn.disabled = idx <= 0;
+  prevBtn.style.opacity = idx <= 0 ? "0.45" : "1";
+  nextBtn.disabled = idx >= PAGE_ORDER.length - 1;
+  nextBtn.style.opacity = idx >= PAGE_ORDER.length - 1 ? "0.45" : "1";
+  document.getElementById("pageIndicator").textContent = `Section ${idx + 1} / ${PAGE_ORDER.length}`;
+}
+
+function switchSubTab(group, panelId, btnEl) {
+  document.querySelectorAll(`.subtab-panel[data-group="${group}"]`).forEach(p => {
+    p.style.display = p.id === panelId ? "block" : "none";
+  });
+  btnEl.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btnEl.classList.add("active");
+}
+
+/* ---------- British English Audio ---------- */
+function speakEnGB(text) {
+  if (!("speechSynthesis" in window)) {
+    alert("Your browser does not support text-to-speech audio.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB";
+  u.rate = 0.92;
+  const voices = window.speechSynthesis.getVoices();
+  const gb = voices.find(v => v.lang === "en-GB") || voices.find(v => v.lang.startsWith("en"));
+  if (gb) u.voice = gb;
+  window.speechSynthesis.speak(u);
+}
+
+/* ---------- Vocabulary ---------- */
+function filterVocab(unit, btnEl) {
+  vocabFilter = unit;
+  btnEl.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btnEl.classList.add("active");
+  renderVocab();
+}
+
+function renderVocab() {
+  const q = (document.getElementById("vocabSearch").value || "").trim().toLowerCase();
+  const grid = document.getElementById("vocabGrid");
+  const list = CES_DATA.vocab.filter(v => {
+    if (vocabFilter !== "all" && v.unit !== vocabFilter) return false;
+    if (!q) return true;
+    return v.en.toLowerCase().includes(q) || v.zh.toLowerCase().includes(q) || v.def.toLowerCase().includes(q);
+  });
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="card"><p>No matching terms found. Try another keyword.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(v => `
+    <div class="vocab-card">
+      <div class="vocab-top">
+        <div>
+          <span class="unit-tag" style="margin-bottom:4px;">${v.unit}</span>
+          <div class="vocab-en">${escapeHtml(v.en)}</div>
+          <div class="vocab-zh zh">${escapeHtml(v.zh)}</div>
+        </div>
+        <button class="speak-btn" title="Listen (en-GB)" onclick="speakEnGB('${escapeJs(v.en)}')">🔊</button>
+      </div>
+      <p style="font-size:0.93rem;color:var(--text-muted);">${escapeHtml(v.def)}</p>
+    </div>
+  `).join("");
+}
+
+/* ---------- Flashcards (with Progressive Hint) ---------- */
+function getActiveFcList() {
+  return fcUnmasteredOnly ? fcDeck.filter(c => state.flashcards[c.id] !== true) : fcDeck;
+}
+
+function renderFlashcard() {
+  const stage = document.getElementById("fcStage");
+  const list = getActiveFcList();
+  const masteredCount = CES_DATA.flashcards.filter(c => state.flashcards[c.id] === true).length;
+  document.getElementById("fcProgressText").textContent = `${masteredCount} / ${CES_DATA.flashcards.length} mastered`;
+
+  const btn = document.getElementById("fcFilterUnmasteredBtn");
+  btn.classList.toggle("btn-primary", fcUnmasteredOnly);
+  btn.classList.toggle("btn-secondary", !fcUnmasteredOnly);
+
+  if (!list.length) {
+    stage.innerHTML = `<div class="card card-teal" style="text-align:center;padding:34px;">
+      <h2>🎉 All Flashcards Mastered!</h2>
+      <p>Click "Review Unmastered Only" again to switch back to the full deck.</p>
+    </div>`;
+    return;
+  }
+
+  if (fcIndex >= list.length) fcIndex = 0;
+  if (fcIndex < 0) fcIndex = list.length - 1;
+  const card = list[fcIndex];
+  const badge = state.flashcards[card.id] === true
+    ? `<span class="level-badge" style="background:var(--green-bg);color:var(--green-text);">✅ Mastered</span>`
+    : `<span class="level-badge" style="background:var(--amber-bg);color:var(--amber-text);">🔄 Learning</span>`;
+
+  stage.innerHTML = `
+    <div class="flashcard" tabindex="0" role="button" aria-label="Flip flashcard" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+      <div class="fc-face fc-front">
+        <div style="margin-bottom:10px;"><span class="unit-tag">${card.unit} · Card ${fcIndex + 1} / ${list.length}</span> ${badge}</div>
+        <h2 style="font-size:1.22rem;color:var(--primary);justify-content:center;">${escapeHtml(card.q)}</h2>
+        <div style="display:flex;gap:8px;margin-top:12px;align-items:center;">
+          <button class="speak-btn" onclick="event.stopPropagation(); speakEnGB('${escapeJs(card.q)}')" title="Listen">🔊</button>
+          <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); toggleFcHint()">💡 ${fcHintVisible ? "Hide Hint" : "Show Hint"}</button>
+        </div>
+        ${fcHintVisible ? `<div class="hint-box show" style="margin-top:10px;">Hint: ${escapeHtml(card.hint)}</div>` : ""}
+        <div class="fc-hint-bar">👆 Tap card to flip (點擊翻面)</div>
+      </div>
+      <div class="fc-face fc-back">
+        <span class="unit-tag" style="margin-bottom:10px;">Model Answer (答案)</span>
+        <p style="font-size:1.12rem;font-weight:800;color:var(--text);margin-bottom:8px;">${escapeHtml(card.a)}</p>
+        <p class="zh" style="font-size:0.96rem;color:var(--gold-dark);font-weight:700;">${escapeHtml(card.zh)}</p>
+        <button class="speak-btn" style="margin-top:12px;" onclick="event.stopPropagation(); speakEnGB('${escapeJs(card.a)}')" title="Listen">🔊</button>
+        <div class="fc-hint-bar">👆 Tap card to flip back</div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleFcHint() { fcHintVisible = !fcHintVisible; renderFlashcard(); }
+function nextFlashcard() { fcIndex++; fcHintVisible = false; renderFlashcard(); }
+function prevFlashcard() { fcIndex--; fcHintVisible = false; renderFlashcard(); }
+function toggleUnmasteredFilter() { fcUnmasteredOnly = !fcUnmasteredOnly; fcIndex = 0; fcHintVisible = false; renderFlashcard(); }
+function shuffleFlashcards() {
+  for (let i = fcDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+  }
+  fcIndex = 0; fcHintVisible = false; renderFlashcard();
+}
+function markFlashcard(mastered) {
+  const list = getActiveFcList();
+  if (!list.length) return;
+  state.flashcards[list[fcIndex].id] = mastered;
+  saveState();
+  fcHintVisible = false;
+  if (!fcUnmasteredOnly) fcIndex++;
+  renderFlashcard();
+}
+
+/* ---------- Multiple Choice (Instant Marking + Mark All) ---------- */
+function filterMC(unit, btnEl) {
+  mcFilter = unit;
+  btnEl.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btnEl.classList.add("active");
+  renderMC();
+}
+
+function renderMC() {
+  const container = document.getElementById("mcContainer");
+  const list = CES_DATA.mc.filter(q => mcFilter === "all" || q.unit === mcFilter);
+
+  container.innerHTML = list.map((item, idx) => {
+    const s = state.mc[item.id];
+    const marksText = s && s.graded ? (s.correct ? "Marks Awarded: 1 / 1" : "Marks Awarded: 0 / 1") : "";
+    return `
+      <div class="q-card" id="card-mc-${item.id}">
+        <div class="q-meta">
+          <span class="unit-tag">${item.unit}</span>
+          <span class="level-badge level-${item.level}">Level ${item.level}</span>
+          <strong>Q${idx + 1}</strong>
+          ${marksText ? `<span style="margin-left:auto;font-weight:800;color:var(--primary);">${marksText}</span>` : ""}
+        </div>
+        <div class="q-stem">${escapeHtml(item.q)}</div>
+        <div class="mc-options">
+          ${item.options.map((opt, oIdx) => {
+            let cls = "mc-opt";
+            if (s && s.selected === oIdx) cls += " selected";
+            if (s && s.graded) {
+              if (oIdx === item.ans) cls += " correct";
+              else if (s.selected === oIdx) cls += " wrong";
+            }
+            return `<button class="${cls}" onclick="selectAndCheckMC('${item.id}', ${oIdx})">${escapeHtml(opt)}</button>`;
+          }).join("")}
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-sm btn-primary" onclick="gradeMC('${item.id}')">Check Answer</button>
+          <button class="btn btn-sm btn-secondary" onclick="showMCAnswer('${item.id}')">Show Answer</button>
+          <button class="btn btn-sm btn-outline" onclick="resetMC('${item.id}')">Reset</button>
+        </div>
+        <div class="feedback ${s && s.graded ? (s.correct ? 'show green' : 'show red') : ''}" id="fb-${item.id}">
+          ${s && s.graded ? buildMCFeedback(item, s.correct) : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function selectAndCheckMC(id, optIdx) {
+  const item = CES_DATA.mc.find(q => q.id === id);
+  const ok = optIdx === item.ans;
+  state.mc[id] = { selected: optIdx, correct: ok, graded: true };
+  if (ok) delete state.mistakes["mc:" + id];
+  else state.mistakes["mc:" + id] = true;
+  saveState();
+  renderMC();
+}
+
+function gradeMC(id) {
+  const s = state.mc[id];
+  if (!s || s.selected === undefined) {
+    const fb = document.getElementById("fb-" + id);
+    fb.className = "feedback show amber";
+    fb.innerHTML = "⚠️ Please select an option first.";
+    return;
+  }
+  selectAndCheckMC(id, s.selected);
+}
+
+function showMCAnswer(id) {
+  const item = CES_DATA.mc.find(q => q.id === id);
+  const fb = document.getElementById("fb-" + id);
+  fb.className = "feedback show amber";
+  fb.innerHTML = `<strong>Model Answer:</strong> ${escapeHtml(item.options[item.ans])}
+    <div class="model-box"><strong>Explanation:</strong> ${escapeHtml(item.explain)}</div>
+    <div class="exam-tip">💡 <strong>Exam Tip:</strong> ${escapeHtml(item.tip)}</div>`;
+}
+
+function resetMC(id) {
+  delete state.mc[id];
+  delete state.mistakes["mc:" + id];
+  saveState();
+  renderMC();
+}
+
+function checkAllMC() {
+  CES_DATA.mc.filter(q => mcFilter === "all" || q.unit === mcFilter).forEach(item => {
+    const s = state.mc[item.id];
+    if (s && s.selected !== undefined) {
+      const ok = s.selected === item.ans;
+      state.mc[item.id] = { selected: s.selected, correct: ok, graded: true };
+      if (ok) delete state.mistakes["mc:" + item.id];
+      else state.mistakes["mc:" + item.id] = true;
+    }
+  });
+  saveState();
+  renderMC();
+}
+
+function buildMCFeedback(item, ok) {
+  return `<strong>${ok ? "✅ Correct! (1/1 mark)" : "❌ Not Yet Correct (0/1 mark)"}</strong><br>
+    <strong>Model Answer:</strong> ${escapeHtml(item.options[item.ans])}
+    <div class="model-box"><strong>Explanation:</strong> ${escapeHtml(item.explain)}</div>
+    <div class="exam-tip">💡 <strong>Exam Tip:</strong> ${escapeHtml(item.tip)}</div>`;
+}
+
+/* ---------- True/False & Error Correction ---------- */
+function renderTfCor() {
+  const container = document.getElementById("tfCorContainer");
+  let html = `<div class="card card-teal"><h2>Part A: True or False (是非題 · 4 marks)</h2>`;
+
+  CES_DATA.tf.forEach((item, idx) => {
+    const s = state.tf[item.id] || {};
+    html += `
+      <div class="q-card" id="card-tf-${item.id}" style="margin-bottom:12px;">
+        <div class="q-meta"><span class="unit-tag">${item.unit}</span><span class="level-badge level-${item.level}">Level ${item.level}</span><strong>Q${idx + 1}</strong></div>
+        <div class="q-stem">${escapeHtml(item.q)}</div>
+        <div class="btn-group" style="margin-top:8px;">
+          <button class="btn btn-sm ${s.selected === true ? 'btn-primary' : 'btn-outline'}" onclick="gradeTF('${item.id}', true)">True (正確)</button>
+          <button class="btn btn-sm ${s.selected === false ? 'btn-primary' : 'btn-outline'}" onclick="gradeTF('${item.id}', false)">False (錯誤)</button>
+          <button class="btn btn-sm btn-secondary" onclick="showTFAnswer('${item.id}')">Show Answer</button>
+          <button class="btn btn-sm btn-outline" onclick="resetTF('${item.id}')">Reset</button>
+        </div>
+        <div class="feedback ${s.graded ? (s.correct ? 'show green' : 'show red') : ''}" id="fb-${item.id}">
+          ${s.graded ? `<strong>${s.correct ? "✅ Correct! (1/1)" : "❌ Not Yet Correct (0/1)"}</strong><br>${escapeHtml(item.explain)}<div class="exam-tip">💡 <strong>Exam Tip:</strong> ${escapeHtml(item.tip)}</div>` : ""}
+        </div>
+      </div>`;
+  });
+  html += `</div>`;
+
+  html += `<div class="card"><h2>Part B: Error Correction (改錯題 · 6 marks)</h2>
+    <p style="margin-bottom:14px;color:var(--text-muted);">Replace the <u>underlined wrong word</u> with the correct CES exam term.</p>`;
+
+  CES_DATA.correction.forEach((c, idx) => {
+    const s = state.correction[c.id] || {};
+    const cls = s.graded ? (s.correct ? "blank-input correct" : "blank-input wrong") : "blank-input";
+    html += `
+      <div class="q-card" id="card-cor-${c.id}" style="margin-bottom:12px;">
+        <div class="q-meta"><span class="unit-tag">${c.unit}</span><span class="level-badge level-${c.level}">Level ${c.level}</span><strong>Q${idx + 1}</strong></div>
+        <div style="margin-bottom:10px;font-size:1.02rem;">${c.sentence}</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <span>Correction:</span>
+          <input type="text" class="${cls}" id="cor-${c.id}" value="${escapeHtml(s.value || "")}" placeholder="Replace '${escapeHtml(c.wrong)}'..." onkeydown="if(event.key==='Enter') gradeCorrection('${c.id}')" />
+          <button class="btn btn-sm btn-primary" onclick="gradeCorrection('${c.id}')">Check Answer</button>
+          <button class="btn btn-sm btn-secondary" onclick="showCorrectionAnswer('${c.id}')">Show Answer</button>
+          <button class="btn btn-sm btn-outline" onclick="resetCorrection('${c.id}')">Reset</button>
+        </div>
+        <div class="feedback ${s.graded ? (s.correct ? 'show green' : 'show red') : ''}" id="fb-${c.id}">
+          ${s.graded ? `<strong>${s.correct ? "✅ Correct! (1/1)" : "❌ Not Yet Correct (0/1)"}</strong> · Model Answer: <span class="kw">${escapeHtml(c.answers[0])}</span><br>${escapeHtml(c.explain)}<div class="exam-tip">💡 <strong>Exam Tip:</strong> ${escapeHtml(c.tip)}</div>` : ""}
+        </div>
+      </div>`;
+  });
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function gradeTF(id, val) {
+  const item = CES_DATA.tf.find(x => x.id === id);
+  const ok = val === item.ans;
+  state.tf[id] = { selected: val, correct: ok, graded: true };
+  if (ok) delete state.mistakes["tf:" + id];
+  else state.mistakes["tf:" + id] = true;
+  saveState();
+  renderTfCor();
+}
+function showTFAnswer(id) {
+  const item = CES_DATA.tf.find(x => x.id === id);
+  const fb = document.getElementById("fb-" + id);
+  fb.className = "feedback show amber";
+  fb.innerHTML = `<strong>Model Answer:</strong> ${item.ans ? "True" : "False"}<br>${escapeHtml(item.explain)}`;
+}
+function resetTF(id) { delete state.tf[id]; delete state.mistakes["tf:" + id]; saveState(); renderTfCor(); }
+
+function gradeCorrection(id) {
+  const item = CES_DATA.correction.find(c => c.id === id);
+  const val = document.getElementById("cor-" + id).value;
+  if (!val.trim()) {
+    const fb = document.getElementById("fb-" + id);
+    fb.className = "feedback show amber";
+    fb.innerHTML = "⚠️ Please type the corrected word first.";
+    return;
+  }
+  const ok = matchesAccepted(val, item.answers);
+  state.correction[id] = { value: val.trim(), correct: ok, graded: true };
+  if (ok) delete state.mistakes["cor:" + id];
+  else state.mistakes["cor:" + id] = true;
+  saveState();
+  renderTfCor();
+}
+function showCorrectionAnswer(id) {
+  const item = CES_DATA.correction.find(c => c.id === id);
+  const fb = document.getElementById("fb-" + id);
+  fb.className = "feedback show amber";
+  fb.innerHTML = `<strong>Model Answer:</strong> <span class="kw">${escapeHtml(item.answers[0])}</span><br>${escapeHtml(item.explain)}`;
+}
+function resetCorrection(id) { delete state.correction[id]; delete state.mistakes["cor:" + id]; saveState(); renderTfCor(); }
+
+function checkAllTfCor() {
+  CES_DATA.correction.forEach(c => {
+    const el = document.getElementById("cor-" + c.id);
+    if (el && el.value.trim()) {
+      const ok = matchesAccepted(el.value, c.answers);
+      state.correction[c.id] = { value: el.value.trim(), correct: ok, graded: true };
+      if (ok) delete state.mistakes["cor:" + c.id];
+      else state.mistakes["cor:" + c.id] = true;
+    }
+  });
+  saveState();
+  renderTfCor();
+}
+function resetAllTfCor() {
+  CES_DATA.tf.forEach(x => { delete state.tf[x.id]; delete state.mistakes["tf:" + x.id]; });
+  CES_DATA.correction.forEach(x => { delete state.correction[x.id]; delete state.mistakes["cor:" + x.id]; });
+  saveState();
+  renderTfCor();
+}
+
+/* ---------- Fill in the Blanks (No Word Bank + Progressive Hints) ---------- */
+function renderFill() {
+  const container = document.getElementById("fillContainer");
+  container.innerHTML = CES_DATA.fill.map((item, idx) => {
+    const s = state.fill[item.id] || {};
+    const hLevel = state.fillHints[item.id] || 0;
+    const cls = s.graded ? (s.correct ? "blank-input correct" : "blank-input wrong") : "blank-input";
+    return `
+      <div class="q-card" id="card-fill-${item.id}">
+        <div class="q-meta">
+          <span class="unit-tag">${item.unit}</span>
+          <span class="level-badge level-${item.level}">Level ${item.level}</span>
+          <strong>Q${idx + 1}</strong>
+          ${s.graded ? `<span style="margin-left:auto;font-weight:800;color:var(--primary);">Marks: ${s.correct ? "1/1" : "0/1"}</span>` : ""}
+        </div>
+        <div style="font-size:1.05rem;line-height:2;">
+          ${escapeHtml(item.before)}
+          <input type="text" class="${cls}" id="in-${item.id}" value="${escapeHtml(s.value || "")}" placeholder="Type keyword..." autocomplete="off" onkeydown="if(event.key==='Enter') gradeFill('${item.id}')" />
+          ${escapeHtml(item.after)}
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-sm btn-primary" onclick="gradeFill('${item.id}')">Check Answer</button>
+          <button class="btn btn-sm btn-gold" onclick="stepFillHint('${item.id}')">💡 ${hLevel === 0 ? "Hint 1" : (hLevel === 1 ? "Hint 2" : "Hints Shown")}</button>
+          <button class="btn btn-sm btn-secondary" onclick="showFillAnswer('${item.id}')">Show Answer</button>
+          <button class="btn btn-sm btn-outline" onclick="resetFill('${item.id}')">Reset</button>
+        </div>
+        ${hLevel >= 1 ? `<div class="hint-box show">${escapeHtml(item.hint1)}${hLevel >= 2 ? " · " + escapeHtml(item.hint2) : ""}</div>` : ""}
+        <div class="feedback ${s.graded ? (s.correct ? 'show green' : 'show red') : ''}" id="fb-${item.id}">
+          ${s.graded ? (s.correct
+            ? `✅ <strong>Correct! (1/1 mark)</strong> Accepted keyword: <span class="kw">${escapeHtml(item.answers[0])}</span>`
+            : `❌ <strong>Not Yet Correct (0/1 mark).</strong> Model Answer: <span class="kw">${escapeHtml(item.answers[0])}</span> (Check spelling carefully!)`) : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function stepFillHint(id) {
+  const cur = state.fillHints[id] || 0;
+  if (cur < 2) { state.fillHints[id] = cur + 1; saveState(); renderFill(); }
+}
+
+function gradeFill(id) {
+  const item = CES_DATA.fill.find(x => x.id === id);
+  const val = document.getElementById("in-" + id).value;
+  if (!val.trim()) {
+    const fb = document.getElementById("fb-" + id);
+    fb.className = "feedback show amber";
+    fb.innerHTML = "⚠️ Please type an answer first.";
+    return;
+  }
+  const ok = matchesAccepted(val, item.answers);
+  state.fill[id] = { value: val.trim(), correct: ok, graded: true };
+  if (ok) delete state.mistakes["fill:" + id];
+  else state.mistakes["fill:" + id] = true;
+  saveState();
+  renderFill();
+}
+function showFillAnswer(id) {
+  const item = CES_DATA.fill.find(x => x.id === id);
+  const fb = document.getElementById("fb-" + id);
+  fb.className = "feedback show amber";
+  fb.innerHTML = `<strong>Model Answer:</strong> <span class="kw">${escapeHtml(item.answers[0])}</span>`;
+}
+function resetFill(id) { delete state.fill[id]; delete state.mistakes["fill:" + id]; saveState(); renderFill(); }
+function checkAllFill() {
+  CES_DATA.fill.forEach(item => {
+    const el = document.getElementById("in-" + item.id);
+    if (el && el.value.trim()) {
+      const ok = matchesAccepted(el.value, item.answers);
+      state.fill[item.id] = { value: el.value.trim(), correct: ok, graded: true };
+      if (ok) delete state.mistakes["fill:" + item.id];
+      else state.mistakes["fill:" + item.id] = true;
+    }
+  });
+  saveState();
+  renderFill();
+}
+function resetAllFill() {
+  CES_DATA.fill.forEach(x => { delete state.fill[x.id]; delete state.mistakes["fill:" + x.id]; });
+  saveState();
+  renderFill();
+}
+
+/* ---------- Matching, Classification & Sequencing ---------- */
+function renderMatchSeq() {
+  const container = document.getElementById("matchSeqContainer");
+  let html = `<div class="card card-teal"><h2>Part A: Matching — 4 Types of Emotional Blackmail (4 marks)</h2>`;
+  CES_DATA.matching.forEach((m, idx) => {
+    const s = state.match[m.id] || {};
+    html += `
+      <div class="q-card" id="card-match-${m.id}" style="margin-bottom:10px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div style="flex:1;min-width:240px;"><strong>${idx + 1}.</strong> ${escapeHtml(m.prompt)}</div>
+          <select class="match-select" id="sel-${m.id}" onchange="saveMatchDraft('${m.id}', this.value)">
+            <option value="">-- Select Type --</option>
+            ${CES_DATA.matchingOptions.map(o => `<option value="${o}" ${s.value === o ? "selected" : ""}>${o}</option>`).join("")}
+          </select>
+        </div>
+        <div class="feedback ${s.graded ? (s.correct ? 'show green' : 'show red') : ''}">
+          ${s.graded ? (s.correct ? `✅ Correct! (${m.ans})` : `❌ Not Yet Correct. Model Answer: <strong>${m.ans}</strong>`) : ""}
+        </div>
+      </div>`;
+  });
+  html += `</div>`;
+
+  html += `<div class="card"><h2>Part B: Classification — Triangular Theory of Love Scenarios (4 marks)</h2>`;
+  CES_DATA.classify.forEach((c, idx) => {
+    const s = state.classify[c.id] || {};
+    html += `
+      <div class="q-card" id="card-cls-${c.id}" style="margin-bottom:10px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div style="flex:1;min-width:240px;"><strong>${idx + 1}.</strong> ${escapeHtml(c.prompt)}</div>
+          <select class="match-select" id="cls-${c.id}" onchange="saveClassifyDraft('${c.id}', this.value)">
+            <option value="">-- Classify Relationship --</option>
+            ${CES_DATA.classifyOptions.map(o => `<option value="${o}" ${s.value === o ? "selected" : ""}>${o}</option>`).join("")}
+          </select>
+        </div>
+        <div class="feedback ${s.graded ? (s.correct ? 'show green' : 'show red') : ''}">
+          ${s.graded ? (s.correct ? `✅ Correct! (${c.ans})` : `❌ Not Yet Correct. Model Answer: <strong>${c.ans}</strong>`) : ""}
+        </div>
+      </div>`;
+  });
+  html += `</div>`;
+
+  html += `<div class="card card-gold"><h2>Part C: Cause-and-Effect / Stage Sequencing (2 tasks)</h2>
+    <p style="margin-bottom:12px;">Use the ▲ / ▼ buttons to arrange each sequence in the correct order.</p>`;
+  CES_DATA.sequences.forEach(seq => {
+    const s = state.seq[seq.id] || { order: [...seq.initialOrder], graded: false };
+    html += `
+      <div class="q-card" id="card-seq-${seq.id}" style="margin-bottom:14px;">
+        <div class="q-stem">${escapeHtml(seq.title)}</div>
+        ${s.order.map((label, i) => {
+          let cls = "seq-item";
+          if (s.graded) cls += (label === seq.correctOrder[i] ? " correct" : " wrong");
+          return `
+            <div class="${cls}">
+              <span>${i + 1}. ${escapeHtml(label)}</span>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm btn-outline" onclick="moveSeq('${seq.id}', ${i}, -1)" ${i === 0 ? "disabled" : ""}>▲</button>
+                <button class="btn btn-sm btn-outline" onclick="moveSeq('${seq.id}', ${i}, 1)" ${i === s.order.length - 1 ? "disabled" : ""}>▼</button>
+              </div>
+            </div>`;
+        }).join("")}
+        <div class="btn-group">
+          <button class="btn btn-sm btn-primary" onclick="gradeSeq('${seq.id}')">Check Order</button>
+          <button class="btn btn-sm btn-secondary" onclick="showSeqAnswer('${seq.id}')">Show Correct Order</button>
+          <button class="btn btn-sm btn-outline" onclick="resetSeq('${seq.id}')">Reset</button>
+        </div>
+        <div class="feedback ${s.graded ? (s.correct ? 'show green' : 'show red') : ''}" id="fb-${seq.id}">
+          ${s.graded ? (s.correct
+            ? "✅ <strong>Correct Order! (1/1)</strong>"
+            : `❌ <strong>Not Yet Correct (0/1).</strong> Correct sequence: ${seq.correctOrder.join(" → ")}`) : ""}
+        </div>
+      </div>`;
+  });
+  html += `</div>`;
+
+  container.innerHTML = html;
+}
+
+function saveMatchDraft(id, val) { state.match[id] = { value: val, graded: false }; saveState(); }
+function saveClassifyDraft(id, val) { state.classify[id] = { value: val, graded: false }; saveState(); }
+
+function moveSeq(id, idx, delta) {
+  const seq = CES_DATA.sequences.find(x => x.id === id);
+  const cur = state.seq[id] ? [...state.seq[id].order] : [...seq.initialOrder];
+  const target = idx + delta;
+  if (target < 0 || target >= cur.length) return;
+  [cur[idx], cur[target]] = [cur[target], cur[idx]];
+  state.seq[id] = { order: cur, graded: false };
+  saveState();
+  renderMatchSeq();
+}
+
+function gradeSeq(id) {
+  const seq = CES_DATA.sequences.find(x => x.id === id);
+  const cur = state.seq[id] ? state.seq[id].order : [...seq.initialOrder];
+  const ok = cur.every((v, i) => v === seq.correctOrder[i]);
+  state.seq[id] = { order: cur, correct: ok, graded: true };
+  if (ok) delete state.mistakes["seq:" + id];
+  else state.mistakes["seq:" + id] = true;
+  saveState();
+  renderMatchSeq();
+}
+
+function showSeqAnswer(id) {
+  const seq = CES_DATA.sequences.find(x => x.id === id);
+  const fb = document.getElementById("fb-" + id);
+  fb.className = "feedback show amber";
+  fb.innerHTML = `<strong>Correct Sequence:</strong> ${seq.correctOrder.join(" → ")}`;
+}
+
+function resetSeq(id) {
+  delete state.seq[id];
+  delete state.mistakes["seq:" + id];
+  saveState();
+  renderMatchSeq();
+}
+
+function checkAllMatchSeq() {
+  CES_DATA.matching.forEach(m => {
+    const sel = document.getElementById("sel-" + m.id);
+    if (sel && sel.value) {
+      const ok = sel.value === m.ans;
+      state.match[m.id] = { value: sel.value, correct: ok, graded: true };
+      if (ok) delete state.mistakes["match:" + m.id];
+      else state.mistakes["match:" + m.id] = true;
+    }
+  });
+  CES_DATA.classify.forEach(c => {
+    const sel = document.getElementById("cls-" + c.id);
+    if (sel && sel.value) {
+      const ok = sel.value === c.ans;
+      state.classify[c.id] = { value: sel.value, correct: ok, graded: true };
+      if (ok) delete state.mistakes["cls:" + c.id];
+      else state.mistakes["cls:" + c.id] = true;
+    }
+  });
+  CES_DATA.sequences.forEach(seq => gradeSeq(seq.id));
+  saveState();
+  renderMatchSeq();
+}
+
+function resetAllMatchSeq() {
+  CES_DATA.matching.forEach(x => { delete state.match[x.id]; delete state.mistakes["match:" + x.id]; });
+  CES_DATA.classify.forEach(x => { delete state.classify[x.id]; delete state.mistakes["cls:" + x.id]; });
+  CES_DATA.sequences.forEach(x => { delete state.seq[x.id]; delete state.mistakes["seq:" + x.id]; });
+  saveState();
+  renderMatchSeq();
+}
+
+/* ---------- Data-based, Short, Long & Opinion Questions ---------- */
+function renderDRQ() {
+  const container = document.getElementById("drqContainer");
+  container.innerHTML = CES_DATA.drq.map((item, idx) => {
+    const s = state.drq[item.id] || {};
+    let fbCls = "", fbHtml = "";
+    if (s.graded) {
+      if (s.earned >= item.marks) fbCls = "show green";
+      else if (s.earned > 0) fbCls = "show amber";
+      else fbCls = "show red";
+      fbHtml = buildDRQFeedback(item, s);
+    }
+    return `
+      <div class="q-card">
+        <div class="q-meta">
+          <span class="unit-tag">${item.unit}</span>
+          <span class="level-badge level-${item.level}">Level ${item.level}</span>
+          <strong>Q${idx + 1}: ${escapeHtml(item.title)} (${item.marks} marks)</strong>
+          ${s.graded ? `<span style="margin-left:auto;font-weight:800;color:var(--primary);">Estimated: ${s.earned} / ${item.marks}</span>` : ""}
+        </div>
+        <div class="q-context">${escapeHtml(item.context).replace(/\n/g, "<br>")}</div>
+        <div class="q-stem">${escapeHtml(item.question)}</div>
+        <textarea class="answer-textarea" id="txt-${item.id}" placeholder="Write your answer in clear examination English...">${escapeHtml(s.text || "")}</textarea>
+        <div class="btn-group">
+          <button class="btn btn-sm btn-primary" onclick="gradeDRQ('${item.id}')">Check Answer</button>
+          <button class="btn btn-sm btn-secondary" onclick="showDRQModel('${item.id}')">Show Answer</button>
+          <button class="btn btn-sm btn-outline" onclick="resetDRQ('${item.id}')">Reset</button>
+        </div>
+        <div class="feedback ${fbCls}" id="fb-${item.id}">${fbHtml}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function gradeDRQ(id) {
+  const item = CES_DATA.drq.find(x => x.id === id);
+  const text = (document.getElementById("txt-" + id).value || "").trim();
+  if (!text) {
+    const fb = document.getElementById("fb-" + id);
+    fb.className = "feedback show amber";
+    fb.innerHTML = "⚠️ Please write your answer first before checking.";
+    return;
+  }
+
+  const lower = text.toLowerCase();
+  const warnings = [];
+
+  // 1. Check contradictions
+  (item.contradictions || []).forEach(c => {
+    if (c.pattern.test(text)) warnings.push(c.msg);
+  });
+
+  // 2. Check duplicate keyword stuffing
+  const words = lower.split(/\W+/).filter(w => w.length > 3);
+  const counts = {};
+  words.forEach(w => counts[w] = (counts[w] || 0) + 1);
+  if (Object.values(counts).some(cnt => cnt >= 6) && words.length < 25) {
+    warnings.push("Repeated keywords detected — please write complete, meaningful sentences rather than repeating terms.");
+  }
+
+  // 3. Point-based marking (each criterion counts at most once)
+  const hit = [];
+  const miss = [];
+  let rawHits = 0;
+
+  item.criteria.forEach(c => {
+    const isNegCriterion = /no desire|not involve|without|insufficient|less than|below|not /i.test(c.label);
+    let matched = false;
+    let negatedHit = false;
+    for (const k of c.keywords) {
+      const idx = lower.indexOf(k);
+      if (idx !== -1) {
+        if (!isNegCriterion) {
+          const before = lower.slice(Math.max(0, idx - 18), idx);
+          if (/\b(not|no|never|isn't|doesn't|don't|cannot|can't)\s+$/.test(before)) {
+            negatedHit = true;
+            continue;
+          }
+        }
+        matched = true;
+        break;
+      }
+    }
+    if (matched) { rawHits++; hit.push(c.label); }
+    else {
+      miss.push(c.label);
+      if (negatedHit) warnings.push(`Negation detected near "${c.label}" — please check if your sentence states the opposite of the marking point.`);
+    }
+  });
+
+  // Scale earned marks if criteria count differs from item.marks
+  let earned = Math.round((rawHits / item.criteria.length) * item.marks);
+  if (warnings.length > 0 && earned > 0) earned = Math.max(0, earned - 1);
+
+  state.drq[id] = { text, earned, max: item.marks, hit, miss, warnings, graded: true, selfCheck: false };
+  saveState();
+  renderDRQ();
+}
+
+function toggleSelfCheck(id) {
+  if (!state.drq[id]) return;
+  state.drq[id].selfCheck = !state.drq[id].selfCheck;
+  saveState();
+  renderDRQ();
+}
+
+function buildDRQFeedback(item, s) {
+  const header = s.earned >= item.marks
+    ? `✅ <strong>Correct! Marks Awarded: ${s.earned} / ${item.marks}</strong>`
+    : s.earned > 0
+      ? `⚠️ <strong>Partially Correct — Marks Awarded: ${s.earned} / ${item.marks}</strong>`
+      : `❌ <strong>Not Yet Correct — Marks Awarded: 0 / ${item.marks}</strong>`;
+
+  const warnHtml = (s.warnings && s.warnings.length)
+    ? `<div style="margin-top:6px;color:var(--red-text);font-weight:700;">⚠️ ${s.warnings.map(escapeHtml).join("<br>⚠️ ")}</div>` : "";
+  const hitHtml = s.hit.length
+    ? `<div style="margin-top:6px;"><strong>✔ Achieved Marking Points:</strong> ${s.hit.map(escapeHtml).join(" · ")}</div>` : "";
+  const missHtml = s.miss.length
+    ? `<div style="margin-top:4px;"><strong>○ Missing Marking Points:</strong> ${s.miss.map(escapeHtml).join(" · ")}</div>` : "";
+
+  const selfBox = item.isOpenEnded
+    ? `<div class="self-check-box">
+        <strong>👩‍🏫 Open-Ended / Opinion Self-Check &amp; Teacher Review:</strong> Because suggestions can be expressed in many valid ways, compare your answer with the Model Answer below.
+        <label style="display:block;margin-top:6px;cursor:pointer;font-weight:700;">
+          <input type="checkbox" ${s.selfCheck ? "checked" : ""} onchange="toggleSelfCheck('${item.id}')" />
+          I have compared my answer with the Model Answer (or flagged it for teacher review).
+        </label>
+      </div>` : "";
+
+  return `${header}${warnHtml}${hitHtml}${missHtml}
+    <div class="model-box"><strong>Model Answer &amp; Marking Scheme:</strong><br>${escapeHtml(item.modelAnswer).replace(/\n/g, "<br>")}</div>
+    <div class="exam-tip">💡 <strong>Exam Tip:</strong> ${escapeHtml(item.examTip)}</div>
+    ${selfBox}`;
+}
+
+function showDRQModel(id) {
+  const item = CES_DATA.drq.find(x => x.id === id);
+  const fb = document.getElementById("fb-" + id);
+  fb.className = "feedback show amber";
+  fb.innerHTML = `<strong>Model Answer &amp; Marking Scheme:</strong>
+    <div class="model-box">${escapeHtml(item.modelAnswer).replace(/\n/g, "<br>")}</div>
+    <div class="exam-tip">💡 <strong>Exam Tip:</strong> ${escapeHtml(item.examTip)}</div>`;
+}
+
+function resetDRQ(id) { delete state.drq[id]; saveState(); renderDRQ(); }
+
+/* ---------- Mistake Notebook ---------- */
+function renderMistakes() {
+  const container = document.getElementById("mistakesContainer");
+  const keys = Object.keys(state.mistakes);
+
+  if (!keys.length) {
+    container.innerHTML = `<div class="card card-teal" style="text-align:center;padding:34px;">
+      <h2>🎉 Mistake Notebook is Empty!</h2>
+      <p>No unfixed mistakes right now. Any wrong answer in objective exercises will be collected here automatically.</p>
+    </div>`;
+    return;
+  }
+
+  let html = `<p style="margin-bottom:14px;">You have <strong>${keys.length}</strong> question(s) to retry and master:</p>`;
+  keys.forEach(k => {
+    const [type, id] = k.split(":");
+    let label = "", text = "", page = "mc";
+    if (type === "mc") { const q = CES_DATA.mc.find(x => x.id === id); if (!q) return; label = `Multiple Choice (${q.unit})`; text = q.q; page = "mc"; }
+    else if (type === "tf") { const q = CES_DATA.tf.find(x => x.id === id); if (!q) return; label = `True or False (${q.unit})`; text = q.q; page = "tfcor"; }
+    else if (type === "cor") { const q = CES_DATA.correction.find(x => x.id === id); if (!q) return; label = `Error Correction (${q.unit})`; text = q.sentence.replace(/<\/?u>/g, "'"); page = "tfcor"; }
+    else if (type === "fill") { const q = CES_DATA.fill.find(x => x.id === id); if (!q) return; label = `Fill in the Blanks (${q.unit})`; text = `${q.before} [ ____ ] ${q.after}`; page = "fill"; }
+    else if (type === "match") { const q = CES_DATA.matching.find(x => x.id === id); if (!q) return; label = `Matching (${q.unit})`; text = q.prompt; page = "matchseq"; }
+    else if (type === "cls") { const q = CES_DATA.classify.find(x => x.id === id); if (!q) return; label = `Classification (${q.unit})`; text = q.prompt; page = "matchseq"; }
+    else if (type === "seq") { const q = CES_DATA.sequences.find(x => x.id === id); if (!q) return; label = `Sequencing (${q.unit})`; text = q.title; page = "matchseq"; }
+
+    html += `
+      <div class="q-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <div style="flex:1;min-width:240px;">
+          <span class="unit-tag" style="background:var(--red-bg);color:var(--red-text);border-color:var(--red-border);">${label}</span>
+          <div style="margin-top:6px;font-weight:700;">${escapeHtml(text)}</div>
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="jumpToQuestion('${page}', 'card-${type}-${id}')">Retry Incorrect Question →</button>
+      </div>`;
+  });
+  container.innerHTML = html;
+}
+
+/* ---------- Analytics & Score Dashboard ---------- */
+function computeStats() {
+  const mcAns = Object.values(state.mc).filter(x => x.graded);
+  const mcCor = mcAns.filter(x => x.correct).length;
+
+  const tfCorAns = [...Object.values(state.tf).filter(x => x.graded), ...Object.values(state.correction).filter(x => x.graded)];
+  const tfCorOk = tfCorAns.filter(x => x.correct).length;
+  const tfCorTot = CES_DATA.tf.length + CES_DATA.correction.length;
+
+  const fillAns = Object.values(state.fill).filter(x => x.graded);
+  const fillOk = fillAns.filter(x => x.correct).length;
+
+  const msAns = [...Object.values(state.match).filter(x => x.graded), ...Object.values(state.classify).filter(x => x.graded), ...Object.values(state.seq).filter(x => x.graded)];
+  const msOk = msAns.filter(x => x.correct).length;
+  const msTot = CES_DATA.matching.length + CES_DATA.classify.length + CES_DATA.sequences.length;
+
+  const drqAns = Object.values(state.drq).filter(x => x.graded);
+  const drqEarned = drqAns.reduce((s, x) => s + (x.earned || 0), 0);
+  const drqMaxAns = drqAns.reduce((s, x) => s + (x.max || 0), 0);
+
+  const fcMastered = CES_DATA.flashcards.filter(c => state.flashcards[c.id] === true).length;
+
+  const totalQs = CES_DATA.mc.length + tfCorTot + CES_DATA.fill.length + msTot + CES_DATA.drq.length;
+  const totalAns = mcAns.length + tfCorAns.length + fillAns.length + msAns.length + drqAns.length;
+  const completionPct = Math.round((totalAns / totalQs) * 100);
+
+  const totalEarned = mcCor + tfCorOk + fillOk + msOk + drqEarned;
+  const totalMaxGraded = mcAns.length + tfCorAns.length + fillAns.length + msAns.length + drqMaxAns;
+  const scorePct = totalMaxGraded > 0 ? Math.round((totalEarned / totalMaxGraded) * 100) : null;
+
+  return {
+    mc: { ans: mcAns.length, tot: CES_DATA.mc.length, ok: mcCor },
+    tf: { ans: tfCorAns.length, tot: tfCorTot, ok: tfCorOk },
+    fill: { ans: fillAns.length, tot: CES_DATA.fill.length, ok: fillOk },
+    ms: { ans: msAns.length, tot: msTot, ok: msOk },
+    drq: { ans: drqAns.length, tot: CES_DATA.drq.length, earned: drqEarned, maxAns: drqMaxAns },
+    fc: { mastered: fcMastered, tot: CES_DATA.flashcards.length },
+    totalQs, totalAns, completionPct, scorePct
+  };
+}
+
+function updateAllBadgesAndStats() {
+  const s = computeStats();
+  document.getElementById("topProgressText").textContent = `${s.completionPct}% Done`;
+  document.getElementById("navFcBadge").textContent = `${s.fc.mastered}/${s.fc.tot}`;
+  document.getElementById("navMcBadge").textContent = `${s.mc.ans}/${s.mc.tot}`;
+  document.getElementById("navTfBadge").textContent = `${s.tf.ans}/${s.tf.tot}`;
+  document.getElementById("navFillBadge").textContent = `${s.fill.ans}/${s.fill.tot}`;
+  document.getElementById("navMatchBadge").textContent = `${s.ms.ans}/${s.ms.tot}`;
+  document.getElementById("navDrqBadge").textContent = `${s.drq.ans}/${s.drq.tot}`;
+
+  const mCount = Object.keys(state.mistakes).length;
+  const mb = document.getElementById("navMistakeBadge");
+  mb.textContent = mCount;
+  mb.style.display = mCount > 0 ? "inline-block" : "none";
+
+  document.getElementById("homeCompletion").textContent = `${s.completionPct}%`;
+  document.getElementById("homeAccuracy").textContent = s.scorePct === null ? "—" : `${s.scorePct}%`;
+  document.getElementById("homeFcMastered").textContent = `${s.fc.mastered} / ${s.fc.tot}`;
+}
+
+function renderProgressDashboard() {
+  const s = computeStats();
+  const rows = [
+    { name: "Multiple Choice", ans: s.mc.ans, tot: s.mc.tot, score: s.mc.ans ? `${s.mc.ok}/${s.mc.ans} (${Math.round(s.mc.ok/s.mc.ans*100)}%)` : "Not attempted", page: "mc" },
+    { name: "True/False & Correction", ans: s.tf.ans, tot: s.tf.tot, score: s.tf.ans ? `${s.tf.ok}/${s.tf.ans} (${Math.round(s.tf.ok/s.tf.ans*100)}%)` : "Not attempted", page: "tfcor" },
+    { name: "Fill in the Blanks", ans: s.fill.ans, tot: s.fill.tot, score: s.fill.ans ? `${s.fill.ok}/${s.fill.ans} (${Math.round(s.fill.ok/s.fill.ans*100)}%)` : "Not attempted", page: "fill" },
+    { name: "Matching, Classify & Order", ans: s.ms.ans, tot: s.ms.tot, score: s.ms.ans ? `${s.ms.ok}/${s.ms.ans} (${Math.round(s.ms.ok/s.ms.ans*100)}%)` : "Not attempted", page: "matchseq" },
+    { name: "Data, Short & Long Qs", ans: s.drq.ans, tot: s.drq.tot, score: s.drq.ans ? `${s.drq.earned}/${s.drq.maxAns} pts (${Math.round(s.drq.earned/s.drq.maxAns*100)}%)` : "Not attempted", page: "drq" }
+  ];
+
+  const tips = [];
+  if (s.fc.mastered < 12) tips.push("Master at least 12 <strong>Flashcards</strong> first to lock in Sternberg's theory and Hong Kong Crimes Ordinance penalties.");
+  if (Object.keys(state.mistakes).length > 0) tips.push(`Clear all <strong>${Object.keys(state.mistakes).length}</strong> item(s) in your <strong>Mistake Notebook</strong> before the test.`);
+  if (s.fill.ans > 0 && s.fill.ok / s.fill.ans < 0.7) tips.push("Review <strong>Key Vocabulary</strong> to improve English keyword spelling in Fill in the Blanks.");
+  if (s.drq.ans < 2) tips.push("Practise at least 2 <strong>Data-based Questions</strong> and study the <strong>Basic → Excellent</strong> answer tiers.");
+  if (!tips.length) tips.push("🌟 Excellent preparation! Keep reviewing your Flashcards and Exam Traps to maintain top marks.");
+
+  document.getElementById("progressContainer").innerHTML = `
+    <div class="grid-3" style="margin-bottom:20px;">
+      <div class="stat-card"><div class="stat-value">${s.completionPct}%</div><div class="stat-label">Completion Rate (${s.totalAns}/${s.totalQs})</div></div>
+      <div class="stat-card"><div class="stat-value">${s.scorePct === null ? "—" : s.scorePct + "%"}</div><div class="stat-label">Graded Score Rate (Answered Only)</div></div>
+      <div class="stat-card"><div class="stat-value">${s.fc.mastered} / ${s.fc.tot}</div><div class="stat-label">Flashcards Mastered</div></div>
+    </div>
+    <div class="card">
+      <h2>📈 Performance Breakdown by Exercise Type</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Exercise Type</th><th>Completion</th><th>Score Rate (Graded Only)</th><th>Action</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr>
+              <td><strong>${r.name}</strong></td>
+              <td>${r.ans} / ${r.tot} (${Math.round(r.ans/r.tot*100)}%)</td>
+              <td>${r.score}</td>
+              <td><button class="btn btn-sm btn-secondary" onclick="navigateTo('${r.page}')">Open</button></td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card card-teal">
+      <h2>💡 Personalised Revision Suggestions (個人溫習建議)</h2>
+      <ul style="padding-left:20px;">${tips.map(t => `<li style="margin-bottom:6px;">${t}</li>`).join("")}</ul>
+    </div>
+  `;
+}
+
+/* ---------- Helpers, Backup & Init ---------- */
+function normalise(s) {
+  return (s || "").trim().toLowerCase().replace(/[-_]/g, " ").replace(/\s+/g, " ");
+}
+
+function matchesAccepted(input, acceptedList) {
+  const n = normalise(input);
+  return acceptedList.some(a => {
+    const na = normalise(a);
+    return n === na || n === na + "s" || (n.endsWith("s") && n.slice(0, -1) === na);
+  });
+}
+
+function exportProgress() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "S3_CES_M3.1_Progress_Backup.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importProgress(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      state = Object.assign(defaultState(), JSON.parse(e.target.result));
+      saveState();
+      renderAll();
+      alert("✅ Progress restored successfully!");
+    } catch (err) {
+      alert("❌ Invalid backup file.");
+    }
+  };
+  r.readAsText(file);
+}
+
+function resetAllProgress() {
+  if (!confirm("Reset ALL scores, flashcards, and mistake notebook?")) return;
+  state = defaultState();
+  saveState();
+  renderAll();
+}
+
+function escapeHtml(str) {
+  return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function escapeJs(str) {
+  return String(str || "").replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+}
+
+function renderAll() {
+  renderVocab();
+  renderFlashcard();
+  renderMC();
+  renderTfCor();
+  renderFill();
+  renderMatchSeq();
+  renderDRQ();
+  renderMistakes();
+  renderProgressDashboard();
+  updateAllBadgesAndStats();
+  updateFooterNav();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.addEventListener("click", () => navigateTo(btn.dataset.page));
+  });
+  const sb = document.getElementById("sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  document.getElementById("menuToggle").addEventListener("click", () => {
+    sb.classList.toggle("open");
+    ov.classList.toggle("open");
+  });
+  ov.addEventListener("click", () => {
+    sb.classList.remove("open");
+    ov.classList.remove("open");
+  });
+  renderAll();
+});
+
+
+function checkAllDRQ() {
+  CES_DATA.drq.forEach(item => {
+    const el = document.getElementById("txt-" + item.id);
+    if (el && el.value.trim()) gradeDRQ(item.id);
+  });
+}
+
+function resetAllDRQ() {
+  CES_DATA.drq.forEach(item => { delete state.drq[item.id]; });
+  saveState();
+  renderDRQ();
+}
+
+function jumpToQuestion(page, cardId) {
+  navigateTo(page);
+  setTimeout(() => {
+    const el = document.getElementById(cardId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.remove("jump-highlight");
+      void el.offsetWidth;
+      el.classList.add("jump-highlight");
+    }
+  }, 120);
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("sidebarOverlay").classList.remove("open");
+  }
+});
+
+</script>
+</body>
+</html>
